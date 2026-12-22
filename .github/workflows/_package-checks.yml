@@ -8,9 +8,15 @@ on:
         required: true
         type: string
       run-noir-tests:
-        description: Run the Noir TXE suite (aztec test)
+        description: Run the package's `test:nr` script (Noir TXE suite)
         type: boolean
         default: true
+      noir-version-file:
+        description: >-
+          JSON file whose aztecVersion names the toolchain of the Noir job, for a package whose contract is
+          frozen at another version than config.aztecVersion. Empty: config.aztecVersion.
+        type: string
+        default: ''
       run-js-tests:
         description: Run the package's `test:js` script
         type: boolean
@@ -62,13 +68,14 @@ jobs:
       - uses: ./.github/actions/setup-aztec
         with:
           cache: ${{ inputs.toolchain-cache && 'true' || 'false' }}
+          version-file: ${{ inputs.noir-version-file }}
           start-local-network: 'false'
           run-compile: 'true'
           run-codegen: 'false'
           working-directory: ${{ inputs.package-dir }}
       - name: Run TXE suite (PTY-wrapped, transcript kept for the count floor)
         working-directory: ${{ inputs.package-dir }}
-        run: script -e -c "aztec test" txe-transcript.log
+        run: script -e -c "bun run test:nr" txe-transcript.log
       - name: Enforce TXE count floor
         if: inputs.min-txe-tests > 0
         run: ./scripts/check-txe-counts.sh "${{ inputs.package-dir }}/txe-transcript.log" "${{ inputs.min-txe-tests }}"

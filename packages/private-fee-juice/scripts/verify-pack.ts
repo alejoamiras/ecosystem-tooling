@@ -15,7 +15,8 @@
  * Run after `bun run clean && bun run build`. Exit 0 = tarball is clean and all exports load.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,6 +59,21 @@ try {
   const tgz = execFileSync('npm', ['pack', '--pack-destination', workDir], { cwd: pkgRoot }).toString().trim();
   execFileSync('tar', ['-xzf', join(workDir, tgz), '-C', workDir]);
   const extracted = join(workDir, 'package'); // npm tarballs extract under package/
+
+  // The wrapper loads dist/target/, other consumers read target/: both must be the frozen contract.
+  const read = (path: string) => readFileSync(join(extracted, path));
+  const artifact = read('target/private_contract-PrivateFPC.json');
+  const { artifactSha256 } = JSON.parse(read('canonical-deployment.json').toString());
+  const sha256 = createHash('sha256').update(artifact).digest('hex');
+  if (sha256 !== artifactSha256) fail(`packed target/ artifact has sha256 ${sha256}, expected ${artifactSha256}`);
+  // tsc re-indents the JSON it emits, so the dist/ copies never match byte for byte.
+  const same = (a: Buffer, b: Buffer) =>
+    JSON.stringify(JSON.parse(a.toString())) === JSON.stringify(JSON.parse(b.toString()));
+  if (!same(artifact, read('dist/target/private_contract-PrivateFPC.json'))) {
+    fail('packed dist/target/ artifact is not the same JSON as target/');
+  }
+  console.log(`verify-pack: both packed artifacts are the frozen contract (${sha256}).`);
+
   // Resolve Aztec peers by pointing the extracted package at the repo's installed deps.
   const nm = join(extracted, 'node_modules');
   if (!existsSync(nm)) symlinkSync(join(pkgRoot, 'node_modules'), nm, 'dir');

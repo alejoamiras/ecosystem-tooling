@@ -53,6 +53,7 @@ jobs:
     uses: ./.github/workflows/_package-checks.yml
     with:
       package-dir: packages/private-fee-juice
+      noir-version-file: packages/private-fee-juice/canonical-deployment.json
       min-txe-tests: 11
 
   benchmark:

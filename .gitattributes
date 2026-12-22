@@ -1,0 +1,2 @@
+# Published bytes: consumers pin their sha256, so git must never touch them.
+packages/private-fee-juice/contract-artifacts/** -text -diff linguist-generated

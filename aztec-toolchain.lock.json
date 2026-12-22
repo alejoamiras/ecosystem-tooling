@@ -24,5 +24,31 @@
       "path": "aztec-toolchain/6.0.0/package-lock.json",
       "sha256": "7d9fe54d7c4f87690f5f1e3d37557cc509b87c7db2f98d3240ebe03e277dfdcd"
     }
+  },
+  "6.2.0": {
+    "install": {
+      "url": "https://install.aztec-labs.com/6.2.0/install",
+      "sha256": "e069a9fde73aa14ed67b71df8e950d2d7c9882c5d4f8a4c24d970c4816910f04"
+    },
+    "versions": {
+      "url": "https://install.aztec-labs.com/6.2.0/versions",
+      "sha256": "2b02c13daf5e3f72e04b92393abee08d18eae190cd6816b00343ea38f9cb8212"
+    },
+    "nargo": {
+      "linux-x64": {
+        "url": "https://github.com/noir-lang/noir/releases/download/v1.0.0/noir-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "a62f5b44a6db8ca8f0c20f841aa788ea56776e5aaf2ebd672c02dcf397901264"
+      }
+    },
+    "foundry": {
+      "linux-x64": {
+        "url": "https://github.com/foundry-rs/foundry/releases/download/v1.8.5/foundry_v1.8.5_linux_amd64.tar.gz",
+        "sha256": "6c66ffcc55fa4249197721baa3098bc208014ea1d8aa04b2ed50ac6bccffb226"
+      }
+    },
+    "npmLock": {
+      "path": "aztec-toolchain/6.2.0/package-lock.json",
+      "sha256": "1974edc163cb02c72c6819353887deac2591b120482c899e39eefb41f0a7d37a"
+    }
   }
 }

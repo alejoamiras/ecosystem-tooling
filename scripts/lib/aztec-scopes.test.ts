@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import {
   AZTEC_NR_GIT,
   closureEdge,
+  contractVersionOf,
   foundationVersionOf,
   lockfilePairs,
   lockfileScopeErrors,
@@ -39,6 +40,19 @@ describe('sweepNargoLine', () => {
         T,
       );
       expect(r.error).toMatch(/legacy aztec-nr git URL/);
+    }
+  });
+});
+
+describe('contractVersionOf', () => {
+  test('a frozen package keeps its contract version; a lockstep one follows the target', () => {
+    expect(contractVersionOf({ aztecVersion: '6.0.0' }, L)).toBe('6.0.0');
+    expect(contractVersionOf(undefined, L)).toBe(L);
+  });
+
+  test('a record without an exact version stops the bump instead of following the target', () => {
+    for (const record of [{}, null, { aztecVersion: '^6.0.0' }, { aztecVersion: 6 }]) {
+      expect(contractVersionOf(record, L)).toEqual({ error: expect.stringMatching(/no exact aztecVersion/) });
     }
   });
 });

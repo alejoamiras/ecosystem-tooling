@@ -4,7 +4,7 @@ Aztec ecosystem packages — a bun monorepo continuing the fee-payment contracts
 
 > **aztec-standards has moved**: the Aztec Foundation now owns and publishes it as [`@aztec-foundation/aztec-standards`](https://www.npmjs.com/package/@aztec-foundation/aztec-standards) ([AztecProtocol/aztec-standards](https://github.com/AztecProtocol/aztec-standards)). The `@alejoamiras/aztec-standards` package is deprecated on npm (all versions) — migrate to the Foundation package.
 
-**Current lockstep target: `6.0.0`** (package versions track the Aztec version they target; the `@aztec-labs/*` and `@aztec-foundation/*` peers are both `6.0.0`; published under `latest`, which moved from the Aztec `5.0.1` releases) — releases are published to npm with [provenance attestations](https://docs.npmjs.com/generating-provenance-statements) via a tokenless OIDC pipeline; check the [npm badges below](#packages) for what is live.
+**Current lockstep target: `6.2.0`** (package versions track the Aztec version they target; the `@aztec-labs/*` and `@aztec-foundation/*` peers are both `6.2.0`; published under `latest`). The PrivateFPC contract inside `private-fee-juice` is [frozen at its Aztec 6.0.0 build](packages/private-fee-juice/README.md#compute-the-address), so its address does not move. Releases are published to npm with [provenance attestations](https://docs.npmjs.com/generating-provenance-statements) via a tokenless OIDC pipeline; check the [npm badges below](#packages) for what is live.
 
 ## Packages
 
@@ -35,9 +35,10 @@ For fee-payment and benchmark: swap the scope in `package.json` — import paths
 bun install          # workspace install (7-day min-age supply-chain gate, see bunfig.toml)
 bun run lint         # biome + sort-package-json
 bun run lint:actions # actionlint on workflows
-bun run test:nr      # Noir TXE tests (needs the aztec CLI)
 bun run test:js      # TS integration tests (needs `aztec start --local-network`; NODE_URL/L1_RPC_URL to relocate)
 bun run bench        # benchmark suites against the local network
+bun run --cwd packages/quota-paymaster test:nr     # Noir TXE tests, Aztec CLI 6.2.0
+bun run --cwd packages/private-fee-juice test:nr   # Noir TXE tests, Aztec CLI 6.0.0 (frozen contract)
 ```
 
 The Aztec toolchain version is pinned in the root `package.json` `config.aztecVersion` — the single source of truth consumed by CI. Version bumps sweep the entire repo with one command: `bun scripts/bump-aztec.ts <version>` (see [docs/ci-pipeline.md](docs/ci-pipeline.md) for the full release runbook).

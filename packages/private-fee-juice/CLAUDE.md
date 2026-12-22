@@ -37,28 +37,30 @@ After any code change that affects contract logic, SDK public API, error codes, 
 
 ## Prerequisites
 
-- Node.js >= 22, bun (workspace member of the ecosystem-tooling monorepo)
-- Aztec CLI — version pinned by the repo root `package.json` `config.aztecVersion` (install via `scripts/install-aztec-toolchain.sh <version> [AZTEC_HOME]`, which only runs digest-pinned inputs from `aztec-toolchain.lock.json`)
+- Node.js >= 24, bun (workspace member of the ecosystem-tooling monorepo)
+- Aztec CLI — version pinned by the repo root `package.json` `config.aztecVersion`; `test:nr` and `rebuild` need the contract's version instead (install via `scripts/install-aztec-toolchain.sh <version> [AZTEC_HOME]`, which only runs digest-pinned inputs from `aztec-toolchain.lock.json`)
 
 ## Commands
 
 ```bash
 bun install           # Install dependencies (bun workspace, run from the repo root)
 
-# Full rebuild (clean + compile Noir + generate TS bindings)
+# Clean + stage the frozen contract + generate TS bindings
 bun run ccc
 
 # Individual steps
-bun run compile          # aztec compile (Noir contracts)
+bun run compile          # stages contract-artifacts/<version>/ into target/; compiles nothing
 bun run codegen          # aztec codegen target --outdir src/artifacts
+
+# Prove that the frozen file is what src/nr compiles to (Aztec 6.0.0 CLI)
+bun scripts/contract-artifact.ts rebuild
 
 # Build TS package (compile + codegen + tsc)
 bun run build
 
 # Tests — integration tests require a running Aztec local network
-bun run test             # all tests (Noir + JS)
-bun run test:nr          # Noir unit tests only (aztec test)
-bun run test:js          # JS integration tests
+bun run test:nr          # rebuild, then Noir unit tests (Aztec 6.0.0 CLI)
+bun run test:js          # JS integration tests (config.aztecVersion)
 
 # Run a single test file
 bunx vitest run src/ts/test/private.test.ts
@@ -96,6 +98,10 @@ Published as `@alejoamiras/private-fee-juice` with export paths:
 ### Test Setup
 
 - **Integration tests** (`vitest.config.ts`) — Requires a running Aztec local network (start manually before running). 200s timeouts. Single fork, no parallelism. Must inline `/@aztec(-labs|-foundation)?\//`, `/@noble/`, `/@scure/`, `/viem/` in `server.deps`.
+
+### Frozen contract
+
+The published PrivateFPC stays at its Aztec 6.0.0 build: recompiling with a later aztec-nr moves the canonical address and splits the anonymity set. `canonical-deployment.json` names the build, and `aztecVersion` there is the contract's version, not the SDK's. Changing `src/nr`, its aztec-nr tags, the file or the address is the owner's decision; `canonical.test.ts` holds the address and the file's sha256 as literals for that reason.
 
 ### Deployment
 

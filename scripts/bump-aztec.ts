@@ -12,7 +12,8 @@
  *     workspace package — detected by name set, not prefix). Legacy-scope names are an
  *     error (scripts/lib/manifest-policy.ts); the viem alias is the only one allowed.
  *   - packages/*'/**'/Nargo.toml  `tag = "v<old>"` on aztec-nr lines (noir-lang deps untouched;
- *     a legacy aztec-nr URL is an error)
+ *     a legacy aztec-nr URL is an error). A package with a canonical-deployment.json ships a frozen
+ *     contract: its tags follow that record's aztecVersion, never the target
  *   - every package's PRD header `**Target Aztec Version**`
  *
  * Min-age handling (bun's minimumReleaseAgeExcludes takes exact names, and transitives are
@@ -32,6 +33,7 @@ import { join } from 'node:path';
 import {
   type AztecVersions,
   closureEdge,
+  contractVersionOf,
   EXACT_SEMVER,
   foundationVersionOf,
   lockfilePairs,
@@ -184,20 +186,29 @@ function walkNargoTomls(dir: string, acc: string[] = []): string[] {
   }
   return acc;
 }
-for (const tomlPath of walkNargoTomls(join(ROOT, 'packages'))) {
-  const rel = tomlPath.replace(`${ROOT}/`, '');
-  const before = readFileSync(tomlPath, 'utf8');
-  const after = before
-    .split('\n')
-    .map((line) => {
-      const r = sweepNargoLine(line, target);
-      if (r.error) errors.push(`${rel}: ${r.error}`);
-      return r.line;
-    })
-    .join('\n');
-  if (after !== before) {
-    writes.push([tomlPath, after]);
-    edits.push(`${rel}: aztec-nr tag -> v${target}`);
+for (const pkg of PACKAGES) {
+  const recordPath = join(ROOT, 'packages', pkg, 'canonical-deployment.json');
+  const contractVersion = contractVersionOf(existsSync(recordPath) ? readJson(recordPath) : undefined, target);
+  if (typeof contractVersion !== 'string') {
+    errors.push(`packages/${pkg}: ${contractVersion.error}`);
+    continue;
+  }
+  if (contractVersion !== target) edits.push(`packages/${pkg}: contract stays frozen at Aztec ${contractVersion}`);
+  for (const tomlPath of walkNargoTomls(join(ROOT, 'packages', pkg))) {
+    const rel = tomlPath.replace(`${ROOT}/`, '');
+    const before = readFileSync(tomlPath, 'utf8');
+    const after = before
+      .split('\n')
+      .map((line) => {
+        const r = sweepNargoLine(line, contractVersion);
+        if (r.error) errors.push(`${rel}: ${r.error}`);
+        return r.line;
+      })
+      .join('\n');
+    if (after !== before) {
+      writes.push([tomlPath, after]);
+      edits.push(`${rel}: aztec-nr tag -> v${contractVersion}`);
+    }
   }
 }
 

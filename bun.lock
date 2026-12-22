@@ -16,7 +16,7 @@
     },
     "packages/aztec-benchmark": {
       "name": "@alejoamiras/aztec-benchmark",
-      "version": "6.0.0",
+      "version": "6.2.0",
       "bin": {
         "aztec-benchmark": "bin/aztec-benchmark",
       },
@@ -30,35 +30,35 @@
         "typescript": "5.8.3",
       },
       "devDependencies": {
-        "@aztec-labs/aztec.js": "6.0.0",
-        "@aztec-labs/stdlib": "6.0.0",
-        "@aztec-labs/wallets": "6.0.0",
+        "@aztec-labs/aztec.js": "6.2.0",
+        "@aztec-labs/stdlib": "6.2.0",
+        "@aztec-labs/wallets": "6.2.0",
         "@types/node": "22.15.3",
         "@vercel/ncc": "0.38.3",
       },
       "peerDependencies": {
-        "@aztec-labs/aztec.js": "6.0.0",
-        "@aztec-labs/wallets": "6.0.0",
+        "@aztec-labs/aztec.js": "6.2.0",
+        "@aztec-labs/wallets": "6.2.0",
       },
     },
     "packages/private-fee-juice": {
       "name": "@alejoamiras/private-fee-juice",
-      "version": "6.0.0",
+      "version": "6.2.0",
       "devDependencies": {
-        "@alejoamiras/aztec-benchmark": "6.0.0",
-        "@aztec-foundation/bb.js": "6.0.0",
-        "@aztec-foundation/l1-artifacts": "6.0.0",
-        "@aztec-labs/accounts": "6.0.0",
-        "@aztec-labs/aztec.js": "6.0.0",
-        "@aztec-labs/constants": "6.0.0",
-        "@aztec-labs/entrypoints": "6.0.0",
-        "@aztec-labs/ethereum": "6.0.0",
-        "@aztec-labs/foundation": "6.0.0",
-        "@aztec-labs/noir-contracts.js": "6.0.0",
-        "@aztec-labs/protocol-contracts": "6.0.0",
-        "@aztec-labs/pxe": "6.0.0",
-        "@aztec-labs/stdlib": "6.0.0",
-        "@aztec-labs/wallets": "6.0.0",
+        "@alejoamiras/aztec-benchmark": "6.2.0",
+        "@aztec-foundation/bb.js": "6.2.0",
+        "@aztec-foundation/l1-artifacts": "6.2.0",
+        "@aztec-labs/accounts": "6.2.0",
+        "@aztec-labs/aztec.js": "6.2.0",
+        "@aztec-labs/constants": "6.2.0",
+        "@aztec-labs/entrypoints": "6.2.0",
+        "@aztec-labs/ethereum": "6.2.0",
+        "@aztec-labs/foundation": "6.2.0",
+        "@aztec-labs/noir-contracts.js": "6.2.0",
+        "@aztec-labs/protocol-contracts": "6.2.0",
+        "@aztec-labs/pxe": "6.2.0",
+        "@aztec-labs/stdlib": "6.2.0",
+        "@aztec-labs/wallets": "6.2.0",
         "@noble/hashes": "1.8.0",
         "@types/node": "25.6.0",
         "dotenv": "17.4.2",
@@ -69,28 +69,28 @@
         "zod": "^4.4.0",
       },
       "peerDependencies": {
-        "@aztec-labs/aztec.js": "6.0.0",
-        "@aztec-labs/protocol-contracts": "6.0.0",
-        "@aztec-labs/stdlib": "6.0.0",
+        "@aztec-labs/aztec.js": "6.2.0",
+        "@aztec-labs/protocol-contracts": "6.2.0",
+        "@aztec-labs/stdlib": "6.2.0",
       },
     },
     "packages/quota-paymaster": {
       "name": "@alejoamiras/quota-paymaster",
-      "version": "6.0.0",
+      "version": "6.2.0",
       "bin": {
         "quota-paymaster": "bin/quota-paymaster.mjs",
       },
       "devDependencies": {
-        "@aztec-foundation/l1-artifacts": "6.0.0",
-        "@aztec-labs/accounts": "6.0.0",
-        "@aztec-labs/aztec.js": "6.0.0",
-        "@aztec-labs/constants": "6.0.0",
-        "@aztec-labs/entrypoints": "6.0.0",
-        "@aztec-labs/ethereum": "6.0.0",
-        "@aztec-labs/foundation": "6.0.0",
-        "@aztec-labs/protocol-contracts": "6.0.0",
-        "@aztec-labs/stdlib": "6.0.0",
-        "@aztec-labs/wallets": "6.0.0",
+        "@aztec-foundation/l1-artifacts": "6.2.0",
+        "@aztec-labs/accounts": "6.2.0",
+        "@aztec-labs/aztec.js": "6.2.0",
+        "@aztec-labs/constants": "6.2.0",
+        "@aztec-labs/entrypoints": "6.2.0",
+        "@aztec-labs/ethereum": "6.2.0",
+        "@aztec-labs/foundation": "6.2.0",
+        "@aztec-labs/protocol-contracts": "6.2.0",
+        "@aztec-labs/stdlib": "6.2.0",
+        "@aztec-labs/wallets": "6.2.0",
         "@noble/hashes": "1.8.0",
         "@types/node": "25.6.0",
         "tsx": "4.21.0",
@@ -98,14 +98,14 @@
         "vitest": "4.1.4",
       },
       "peerDependencies": {
-        "@aztec-foundation/l1-artifacts": "6.0.0",
-        "@aztec-labs/accounts": "6.0.0",
-        "@aztec-labs/aztec.js": "6.0.0",
-        "@aztec-labs/entrypoints": "6.0.0",
-        "@aztec-labs/ethereum": "6.0.0",
-        "@aztec-labs/foundation": "6.0.0",
-        "@aztec-labs/stdlib": "6.0.0",
-        "@aztec-labs/wallets": "6.0.0",
+        "@aztec-foundation/l1-artifacts": "6.2.0",
+        "@aztec-labs/accounts": "6.2.0",
+        "@aztec-labs/aztec.js": "6.2.0",
+        "@aztec-labs/entrypoints": "6.2.0",
+        "@aztec-labs/ethereum": "6.2.0",
+        "@aztec-labs/foundation": "6.2.0",
+        "@aztec-labs/stdlib": "6.2.0",
+        "@aztec-labs/wallets": "6.2.0",
         "tsx": "^4.19.0",
       },
       "optionalPeers": [
@@ -188,87 +188,87 @@
 
     "@aws/lambda-invoke-store": ["@aws/lambda-invoke-store@0.2.4", "", {}, "sha512-iY8yvjE0y651BixKNPgmv1WrQc+GZ142sb0z4gYnChDDY2YqI4P/jsSopBWrKfAt7LOJAkOXt7rC/hms+WclQQ=="],
 
-    "@aztec-foundation/bb-avm-sim": ["@aztec-foundation/bb-avm-sim@6.0.0", "", { "dependencies": { "@aztec-foundation/ipc-runtime": "6.0.0", "msgpackr": "^1.11.2", "tslib": "^2.4.0" }, "optionalDependencies": { "@aztec-foundation/bb-avm-sim-darwin-arm64": "6.0.0", "@aztec-foundation/bb-avm-sim-darwin-x64": "6.0.0", "@aztec-foundation/bb-avm-sim-linux-arm64": "6.0.0", "@aztec-foundation/bb-avm-sim-linux-x64": "6.0.0" }, "bin": { "bb-avm-sim": "dest/bin.js" } }, "sha512-3mO3xtaPHKe9ljvD8/Z/Bkapq/kci2FwcfaLForHmceZgCSRcI2bZknMm+LBgJlTGjuLYO5ltrjBXaKnRau2/A=="],
+    "@aztec-foundation/bb-avm-sim": ["@aztec-foundation/bb-avm-sim@6.2.0", "", { "dependencies": { "@aztec-foundation/ipc-runtime": "6.2.0", "msgpackr": "^1.11.2", "tslib": "^2.4.0" }, "optionalDependencies": { "@aztec-foundation/bb-avm-sim-darwin-arm64": "6.2.0", "@aztec-foundation/bb-avm-sim-darwin-x64": "6.2.0", "@aztec-foundation/bb-avm-sim-linux-arm64": "6.2.0", "@aztec-foundation/bb-avm-sim-linux-x64": "6.2.0" }, "bin": { "bb-avm-sim": "dest/bin.js" } }, "sha512-FHyYz5sZdDmF2WpjarC9GNkrV9SnLqA6WA/XhUaITpQ+dW/XmSR1ZX7IukP3LcF86X+Q3tqjLaGM39cM6WUdqg=="],
 
-    "@aztec-foundation/bb-avm-sim-darwin-arm64": ["@aztec-foundation/bb-avm-sim-darwin-arm64@6.0.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-V9KOw4Tm8YIwB7hh6K9ycfpsHjPRy2VJ8juEXyAUnQu72bVBfxBDugYG5zgNWHXqPBEaQCZETDpKYMrwm5mXgg=="],
+    "@aztec-foundation/bb-avm-sim-darwin-arm64": ["@aztec-foundation/bb-avm-sim-darwin-arm64@6.2.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-91ggWVijXhqzoZo0dCMZnW+3iuzH7p2njXNtT28Pin/nsVy280o092hvKyv/HPKjGlmaJgR4u0FmPV2w43cO7Q=="],
 
-    "@aztec-foundation/bb-avm-sim-darwin-x64": ["@aztec-foundation/bb-avm-sim-darwin-x64@6.0.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-3sJ8L/vT+msRY/4WDCdUfPZpjWBEyeuBRm9I5YkCRoHwCzQiPFzfNpP5ztBRoZne7GlWCEiIOF+7TsgFRvfySw=="],
+    "@aztec-foundation/bb-avm-sim-darwin-x64": ["@aztec-foundation/bb-avm-sim-darwin-x64@6.2.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-HkAH85kBg22xJHXxcbi5QZXxS4UUBbjVDZpk88GNHzR9bE/k1Aox5ZEE/5RlEYz0q+spRoO8k91NLRRJhYo5/g=="],
 
-    "@aztec-foundation/bb-avm-sim-linux-arm64": ["@aztec-foundation/bb-avm-sim-linux-arm64@6.0.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-J2RJLwJBJV+5WeU1VaOr8Qe9BdMqGhIgRg+qDfodCnNCsxm/NtQJFWcGnxHMhEdxM1oCMeAfVk+5CE1VsJonOQ=="],
+    "@aztec-foundation/bb-avm-sim-linux-arm64": ["@aztec-foundation/bb-avm-sim-linux-arm64@6.2.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-BkDYV/5NfBNGvbCQZ0zpsgrDQsGQSR4ghVoRQuGMeDsSO5bvrPZISZB129UVFFofpMtjecbEJ3FTPMQg/fZMSg=="],
 
-    "@aztec-foundation/bb-avm-sim-linux-x64": ["@aztec-foundation/bb-avm-sim-linux-x64@6.0.0", "", { "os": "linux", "cpu": "x64" }, "sha512-GACXwNP+vkNEVR5Ulf0/ggJ24fhjwbaqlEijoopcf46vVoHw9xNBArHXE46ygool+8Od/MOpaAyOASlfcbR7bA=="],
+    "@aztec-foundation/bb-avm-sim-linux-x64": ["@aztec-foundation/bb-avm-sim-linux-x64@6.2.0", "", { "os": "linux", "cpu": "x64" }, "sha512-tIXVxVKFdF61ELS0+X9vPu2Bg4VQMAMMj0Fghe09w9QKrGNk4zcm2pSs/G72O2Y1J7OhemJmReMA758Ur0iXFw=="],
 
-    "@aztec-foundation/bb.js": ["@aztec-foundation/bb.js@6.0.0", "", { "dependencies": { "comlink": "^4.4.1", "commander": "^12.1.0", "idb-keyval": "^6.2.1", "msgpackr": "^1.11.2", "pako": "^2.1.0", "proper-lockfile": "^4.1.2", "tslib": "^2.4.0" }, "bin": { "bb": "dest/node/bin/index.js" } }, "sha512-w+rlVHbSbb1neDeJGMDSbNZCxuD6TeSrN/1lbnVgqhKcVfqdDXdTt2b6RUToCsk7Q2Dmx4oqU5tfBcFY//LQtg=="],
+    "@aztec-foundation/bb.js": ["@aztec-foundation/bb.js@6.2.0", "", { "dependencies": { "comlink": "^4.4.1", "commander": "^12.1.0", "idb-keyval": "^6.2.1", "msgpackr": "^1.11.2", "pako": "^2.1.0", "proper-lockfile": "^4.1.2", "tslib": "^2.4.0" }, "bin": { "bb": "dest/node/bin/index.js" } }, "sha512-wZzlSySQSdprZnoYCeLT/1m3SUVYgeus+/B3YeMyfjG0nxL57lJKSiOmWj8P764vkt9tL7rQq9RpssyamcEYsQ=="],
 
-    "@aztec-foundation/cdb": ["@aztec-foundation/cdb@6.0.0", "", { "dependencies": { "msgpackr": "^1.11.2", "tslib": "^2.4.0" } }, "sha512-AaqC7P+SZzbKqueONi5QCI3+MvQgouJw+F9jI2HXE+jqvlwIxzoupOvb+TL5vuHdlPCmgXcF4KTi2E2C6qOicQ=="],
+    "@aztec-foundation/cdb": ["@aztec-foundation/cdb@6.2.0", "", { "dependencies": { "msgpackr": "^1.11.2", "tslib": "^2.4.0" } }, "sha512-rwBZ0in9NQzZN/RKbhb8QGMsHp4A8xUgrgs/p5CR3iGZLa55JcJtmZwigvemHkemoMPjuM0J3OEcbQln6I/pEg=="],
 
-    "@aztec-foundation/ipc-runtime": ["@aztec-foundation/ipc-runtime@6.0.0", "", {}, "sha512-Xi6hXi4gQDGH+YVGujh8mO5AXeeohDGg2qbn0UMmwA2EQNPunXLpz4H2FqoDqTGcRLQ2ofqJ1XdcUdYY1OfJ+A=="],
+    "@aztec-foundation/ipc-runtime": ["@aztec-foundation/ipc-runtime@6.2.0", "", {}, "sha512-7QU0jjkvv0iScO07HK5jj70R4NEPp3eftZn87MCM3uFVWGsqSfcuwYcI6Geto/LryqKR7ge+vDu7c1cpq9HGpg=="],
 
-    "@aztec-foundation/l1-artifacts": ["@aztec-foundation/l1-artifacts@6.0.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-CrQdgWPMHfRh7vS0b10FEtPttuCxNS0x5GmnUBJPDBjebyFnvrXVjznBApxG7H7J8ctdFb5igB23DOHajA5x2A=="],
+    "@aztec-foundation/l1-artifacts": ["@aztec-foundation/l1-artifacts@6.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-TbmdA9u02QnHTblD2igAgkVG6eLo4D6TA2bXBLU8o6XlPV82R+a+9H5JsdugIbMbFw5FjN2jx72AaZhWSutq8Q=="],
 
-    "@aztec-foundation/noir-acvm_js": ["@aztec-foundation/noir-acvm_js@6.0.0", "", {}, "sha512-OxaZmR3wD0X/1wRykon+pS/ss3Huhy9Lp2EXY3zElhUI1MmuaLIMl2/PI7rhtewjAp5BniCfymDWzXA75MlILg=="],
+    "@aztec-foundation/noir-acvm_js": ["@aztec-foundation/noir-acvm_js@6.2.0", "", {}, "sha512-Jve6BMPZHUdMhrnCf5gCDZS/aTKJia98zRvQd16jZ8ncV/HWn9Kg4LwvbQJ/eWgZA7HpvbVKWZN3G0cV+rS8mg=="],
 
-    "@aztec-foundation/noir-noir_codegen": ["@aztec-foundation/noir-noir_codegen@6.0.0", "", { "dependencies": { "@aztec-foundation/noir-types": "6.0.0", "glob": "^13.0.6", "ts-command-line-args": "^2.5.1" }, "bin": { "noir-codegen": "lib/main.js" } }, "sha512-j3cAv8dFDR6e2g/k75wnST9VcNvpkksyhycM7aX+MdgKTEWBWVsKpJPmPH7exmzOa1Ld/V1h9RRqKk+v8DNdzw=="],
+    "@aztec-foundation/noir-noir_codegen": ["@aztec-foundation/noir-noir_codegen@6.2.0", "", { "dependencies": { "@aztec-foundation/noir-types": "6.2.0", "glob": "^13.0.6", "ts-command-line-args": "^2.5.1" }, "bin": { "noir-codegen": "lib/main.js" } }, "sha512-vss1Zxbrbz32/2ns5cXlA9ELu03YbfsN/X7yP+2ANKeo8tKdYgULrok3UVNTJFtUpNNGjTOPiOa5fX0pAe3+Sg=="],
 
-    "@aztec-foundation/noir-noirc_abi": ["@aztec-foundation/noir-noirc_abi@6.0.0", "", { "dependencies": { "@aztec-foundation/noir-types": "6.0.0" } }, "sha512-QdvCxeCzAMGjfIG+qYk6xdyD3hr6DKh8ZIt6Z4YHtyzJMgGQ7MI/p45Eqc05zmA8ptoY8tK3KjW8BUwQk276ww=="],
+    "@aztec-foundation/noir-noirc_abi": ["@aztec-foundation/noir-noirc_abi@6.2.0", "", { "dependencies": { "@aztec-foundation/noir-types": "6.2.0" } }, "sha512-bBTNPJFY58+uyMbG5h5WXUeTUGOc3ECXjpVUOoPSZ3BbUjt5cl17R+c+OWgRmN6jv8MVi1JqJTsBalZtHmF3+Q=="],
 
-    "@aztec-foundation/noir-types": ["@aztec-foundation/noir-types@6.0.0", "", {}, "sha512-9FBfisxW1K7gKSvh+9xV36XCfa7ntnY5wB4A3f8YKvix/FQ5zJ48shrL6gcNBDPTSNnoLZhkpmKx85YKLSU8hA=="],
+    "@aztec-foundation/noir-types": ["@aztec-foundation/noir-types@6.2.0", "", {}, "sha512-ePrtkgJFkUBewqmIVMPHgaWHd+w2qNyVJCM/2I3TnPHgpAzubIdFroIeQ8fLx/7VJptaiZLUkl8iatD0Qrr+JQ=="],
 
-    "@aztec-foundation/wsdb": ["@aztec-foundation/wsdb@6.0.0", "", { "dependencies": { "@aztec-foundation/ipc-runtime": "6.0.0", "msgpackr": "^1.11.2", "tslib": "^2.4.0" }, "optionalDependencies": { "@aztec-foundation/wsdb-darwin-arm64": "6.0.0", "@aztec-foundation/wsdb-darwin-x64": "6.0.0", "@aztec-foundation/wsdb-linux-arm64": "6.0.0", "@aztec-foundation/wsdb-linux-x64": "6.0.0" }, "bin": { "aztec-wsdb": "dest/bin.js" } }, "sha512-y9ZYojUsqjz9t2QKockjVuTBYh3wt83zoY2DpmCOKR/YQUzDwMqcR72tfBpq82Lljbz+tRB0x56Tcw7D0OiR/g=="],
+    "@aztec-foundation/wsdb": ["@aztec-foundation/wsdb@6.2.0", "", { "dependencies": { "@aztec-foundation/ipc-runtime": "6.2.0", "msgpackr": "^1.11.2", "tslib": "^2.4.0" }, "optionalDependencies": { "@aztec-foundation/wsdb-darwin-arm64": "6.2.0", "@aztec-foundation/wsdb-darwin-x64": "6.2.0", "@aztec-foundation/wsdb-linux-arm64": "6.2.0", "@aztec-foundation/wsdb-linux-x64": "6.2.0" }, "bin": { "aztec-wsdb": "dest/bin.js" } }, "sha512-P+Z8uE+pZUT8MHAeLhPsACvKUkwE6kc8QsgCQkQnsBI0U7uOK/AD30EbNV0JORzjVOnZPAZc1d0BmESJcF5E6g=="],
 
-    "@aztec-foundation/wsdb-darwin-arm64": ["@aztec-foundation/wsdb-darwin-arm64@6.0.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-E1GoWmT2cep1PkpV+jWPa82oXPkgRXRzLuomOZMYAdYJyZd/QViqCBpCkEC/TmjwtmDKRopHOqFfn63aktT5cA=="],
+    "@aztec-foundation/wsdb-darwin-arm64": ["@aztec-foundation/wsdb-darwin-arm64@6.2.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-Y3q6xo0G6XfQiW4V7XBi1cjzbsrUlrOovk0vKsk+v5HsLIJcMRqwjXI8trd9dZrhwUDkCo6ybVbBU7KsrH4WMQ=="],
 
-    "@aztec-foundation/wsdb-darwin-x64": ["@aztec-foundation/wsdb-darwin-x64@6.0.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-MnSoQYZ48HfUCRglRjEnPITXrdwmkeRX5EpHswPd+oNKcyUkzWo7Z2pgdmfizPCbKNXPi7x3jCLyBiQuA9zu+g=="],
+    "@aztec-foundation/wsdb-darwin-x64": ["@aztec-foundation/wsdb-darwin-x64@6.2.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-8e2vCD/Cn9w2mLwUFxBbQ68q3/HNW1cKlj2WrM8XbHVt6kG2OpPWea9AM2FaW1jZH4AZp21kY38NqhOvkd94iA=="],
 
-    "@aztec-foundation/wsdb-linux-arm64": ["@aztec-foundation/wsdb-linux-arm64@6.0.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-yLFI8nWKqPKdRWRTP6hupem4okwrPkl4vtSEwiIDfvpjIKHxM2CIE6lz3zHc7IgsnbDNCGkhbQK05XJXsAPr/g=="],
+    "@aztec-foundation/wsdb-linux-arm64": ["@aztec-foundation/wsdb-linux-arm64@6.2.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-Hf006Il7hQfCOgdW4GPBLLY9bQqzdcYEQYL5cJmDBdKK7CpZWkAHv9DP5Egx2vHSUEDZhtZ3xPcRtjstJCfy3Q=="],
 
-    "@aztec-foundation/wsdb-linux-x64": ["@aztec-foundation/wsdb-linux-x64@6.0.0", "", { "os": "linux", "cpu": "x64" }, "sha512-ZI0WcRz30CkOECIrRj2ZSO9ktWcGJMMwKT9/+MHccUKaJ5kYMJvM2AW9HVanSvtzPKHTaJcRqvMKNdbOy7FG6Q=="],
+    "@aztec-foundation/wsdb-linux-x64": ["@aztec-foundation/wsdb-linux-x64@6.2.0", "", { "os": "linux", "cpu": "x64" }, "sha512-AaXg+imxe4i9+9gqtpBIuGJPYyrGWbNU8jG12oQo5f8dgW/xBHzmiRkiTEh8Ohqz2/wjxRHc3v6JK1AkXTutIg=="],
 
-    "@aztec-labs/accounts": ["@aztec-labs/accounts@6.0.0", "", { "dependencies": { "@aztec-labs/aztec.js": "6.0.0", "@aztec-labs/entrypoints": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-q3A/4CzwJdagmaZoa1onm0HEJl53utBugX4z6q/OK232+3m6yGvb8Gu+VeHYbWnLQp+4kQxiMQ/G+4wLQOaZkw=="],
+    "@aztec-labs/accounts": ["@aztec-labs/accounts@6.2.0", "", { "dependencies": { "@aztec-labs/aztec.js": "6.2.0", "@aztec-labs/entrypoints": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-CnIP3oGv6Ykn0T/GdoKIpET56Z66HOguqIbLP/bKaAUAMkDDgmJ1A/KXJJmcL9/FWmYUS10vlnZ/JBtEoU0E2A=="],
 
-    "@aztec-labs/aztec.js": ["@aztec-labs/aztec.js@6.0.0", "", { "dependencies": { "@aztec-foundation/l1-artifacts": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/entrypoints": "6.0.0", "@aztec-labs/ethereum": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/protocol-contracts": "6.0.0", "@aztec-labs/standard-contracts": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "axios": "^1.15.1", "buffer": "^6.0.3", "tslib": "^2.4.0", "viem": "2.57.1", "zod": "~4.4.3" } }, "sha512-ewq67dHzMnVeaaknlsIF+7YcJXPZm80SnQ4pSoLYRoSQNF3wb9bbz+joUx9yJrprrvSb6JqsSxn7U2VZ1o/TNg=="],
+    "@aztec-labs/aztec.js": ["@aztec-labs/aztec.js@6.2.0", "", { "dependencies": { "@aztec-foundation/l1-artifacts": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/entrypoints": "6.2.0", "@aztec-labs/ethereum": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/protocol-contracts": "6.2.0", "@aztec-labs/standard-contracts": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "axios": "^1.15.1", "buffer": "^6.0.3", "tslib": "^2.4.0", "viem": "2.57.1", "zod": "~4.6.7" } }, "sha512-/azS1GaZB111JPBFyjIVG0zJP4AYgkya9pbFIL6fmHj2iobsbnoQuYHzi8mRgWWZsVaa7DmA+5wLtO9/mnbhsg=="],
 
-    "@aztec-labs/bb-prover": ["@aztec-labs/bb-prover@6.0.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.0.0", "@aztec-foundation/noir-noirc_abi": "6.0.0", "@aztec-foundation/noir-types": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/noir-protocol-circuits-types": "6.0.0", "@aztec-labs/simulator": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "@aztec-labs/telemetry-client": "6.0.0", "buffer": "^6.0.3", "commander": "^12.1.0", "msgpackr": "^1.11.2", "pako": "^2.1.0", "source-map-support": "^0.5.21", "tslib": "^2.4.0" }, "bin": { "bb-cli": "dest/bb/index.js" } }, "sha512-TfoNfKr6upampZWUHFLFp/METDW3NjgZ2ULScdYw/sWMv3NOQxDbjLJENYr7lMIuGwFoX5BkIykGXBOd9aWwRg=="],
+    "@aztec-labs/bb-prover": ["@aztec-labs/bb-prover@6.2.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.2.0", "@aztec-foundation/noir-noirc_abi": "6.2.0", "@aztec-foundation/noir-types": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/noir-protocol-circuits-types": "6.2.0", "@aztec-labs/simulator": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "@aztec-labs/telemetry-client": "6.2.0", "buffer": "^6.0.3", "commander": "^12.1.0", "msgpackr": "^1.11.2", "source-map-support": "^0.5.21", "tslib": "^2.4.0" }, "bin": { "bb-cli": "dest/bb/index.js" } }, "sha512-p6HPdW3VWkVqop7xc/Ofxe0h/g/mmXeTgS86jI8VfcpebVrRQtrJ6oDBRI26swTrILNInCX/SeqY54xwI3F+Rw=="],
 
-    "@aztec-labs/blob-lib": ["@aztec-labs/blob-lib@6.0.0", "", { "dependencies": { "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@crate-crypto/node-eth-kzg": "^0.10.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-zIljmEYmchhUV7SPE21j8NSInc+FrkbJ593v0jGLRAPeDAGHe/1EZz87Ra9CVkfvgcVKvVcU4M0uWQS/RFqxqA=="],
+    "@aztec-labs/blob-lib": ["@aztec-labs/blob-lib@6.2.0", "", { "dependencies": { "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@crate-crypto/node-eth-kzg": "^0.10.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-l2SGW5x8PMJUxmWoHctk75pkcoCPD899BeKcGVWhiPWN0HNS11DejXswi88nTDEIrX0ksfAyQgIC1ao34Sh68w=="],
 
-    "@aztec-labs/constants": ["@aztec-labs/constants@6.0.0", "", { "dependencies": { "@aztec-labs/foundation": "6.0.0", "tslib": "^2.4.0" } }, "sha512-ujwYIkjQ3LRUkKS9rILoWubUDMo8xp+vzfvFMbxS/VPPpJNMG5H0E7aTVzSeu4vKfTGQRmnBiqNnLv2UUy40ZQ=="],
+    "@aztec-labs/constants": ["@aztec-labs/constants@6.2.0", "", { "dependencies": { "@aztec-labs/foundation": "6.2.0", "tslib": "^2.4.0" } }, "sha512-f+MoY579r+94lgy/n8sjCFSW3SgfuDPWWeeR6KuLJSp2dR5jhLqD9XaSQHnDx2GLWN1k0pZGLu8EFyK+QvqkQw=="],
 
-    "@aztec-labs/entrypoints": ["@aztec-labs/entrypoints@6.0.0", "", { "dependencies": { "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/standard-contracts": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "tslib": "^2.4.0", "zod": "~4.4.3" } }, "sha512-Vedf41EDsxu1Fd0Ei16gQlEmEYaI2doThJOxuo0SznJjK68I8PpP7d9FYV48eXpbwG41vIwKR7W4UWXNsujG2Q=="],
+    "@aztec-labs/entrypoints": ["@aztec-labs/entrypoints@6.2.0", "", { "dependencies": { "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/standard-contracts": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "tslib": "^2.4.0", "zod": "~4.6.7" } }, "sha512-mqjtjh0ykE/y9BD1IQbj0wOhzPzLHQLeuQtJIxLAqWIzfL20Ag7o/sFCJ9oLiB4p9XDtqI8vc1Cnwo2ZOuLHQQ=="],
 
-    "@aztec-labs/ethereum": ["@aztec-labs/ethereum@6.0.0", "", { "dependencies": { "@aztec-foundation/l1-artifacts": "6.0.0", "@aztec-labs/blob-lib": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@iarna/toml": "^2.2.5", "buffer": "^6.0.3", "dotenv": "^16.0.3", "lodash.chunk": "^4.2.0", "lodash.pickby": "^4.5.0", "tslib": "^2.4.0", "viem": "2.57.1", "zod": "~4.4.3" } }, "sha512-DttZqb+vXuixgD9LEtR3gyLit+3Z20gh7KA9Jyc+T/JkCVmiz8ZfyLkfjlxEoA2N24IjzljB8zFgk0iHXg9aKQ=="],
+    "@aztec-labs/ethereum": ["@aztec-labs/ethereum@6.2.0", "", { "dependencies": { "@aztec-foundation/l1-artifacts": "6.2.0", "@aztec-labs/blob-lib": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@iarna/toml": "^2.2.5", "@noble/curves": "=1.7.0", "buffer": "^6.0.3", "dotenv": "^16.0.3", "lodash.chunk": "^4.2.0", "lodash.pickby": "^4.5.0", "tslib": "^2.4.0", "viem": "2.57.1", "zod": "~4.6.7" } }, "sha512-xZGFAOwzIPf5mENMoYw5IK6YImUU1QRN586W3kKVMugTOnhV/IOtkmpMfUVjPIqck+O9DNDjx/dVgV8lcotq8w=="],
 
-    "@aztec-labs/foundation": ["@aztec-labs/foundation@6.0.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.0.0", "@koa/cors": "^5.0.0", "@noble/curves": "=1.7.0", "@noble/hashes": "^1.6.1", "@scure/bip39": "^2.0.1", "bn.js": "^5.2.3", "buffer": "^6.0.3", "colorette": "^2.0.20", "detect-node": "^2.1.0", "hash.js": "^1.1.7", "koa": "^2.16.1", "koa-bodyparser": "^4.4.0", "koa-compress": "^5.1.0", "koa-router": "^13.1.1", "leveldown": "^6.1.1", "lodash.chunk": "^4.2.0", "lodash.clonedeepwith": "^4.5.0", "pako": "^2.1.0", "pino": "^9.5.0", "pino-pretty": "^13.0.0", "sha3": "^2.1.4", "undici": "^6.29.0", "zod": "~4.4.3" } }, "sha512-eEsU2yIm12w9VEJAxSyLOwDXdZeojGqS/gxqa+oUGI3NP+hXPzN6NOb6ztIDvBojox+hEWp4ykdA/KfK9oQOhA=="],
+    "@aztec-labs/foundation": ["@aztec-labs/foundation@6.2.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.2.0", "@koa/cors": "^5.0.0", "@noble/curves": "=1.7.0", "@noble/hashes": "^1.6.1", "@scure/bip39": "^2.0.1", "bn.js": "^5.2.3", "buffer": "^6.0.3", "colorette": "^2.0.20", "detect-node": "^2.1.0", "hash.js": "^1.1.7", "koa": "^2.16.1", "koa-bodyparser": "^4.4.0", "koa-compress": "^5.1.0", "koa-router": "^13.1.1", "leveldown": "^6.1.1", "lodash.chunk": "^4.2.0", "lodash.clonedeepwith": "^4.5.0", "pako": "^2.1.0", "pino": "^9.5.0", "pino-pretty": "^13.0.0", "sha3": "^2.1.4", "undici": "^6.29.0", "zod": "~4.6.7" } }, "sha512-IigYFZKMt5DTvidjwE0l005ZJhuFAUQzvh9W9pRYjFIlLj9zeL2fW8ixt1XpnLPcJHqREoSqSuBE/LUS40Ac9w=="],
 
-    "@aztec-labs/key-store": ["@aztec-labs/key-store@6.0.0", "", { "dependencies": { "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/kv-store": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-g3SHhGLRcXr9yvIZtl9D4/i0S/XDgS7bgsf3p3h/We4kKKxHUIgmNdP0gcafYenaDRQYrzp5tfswK6TRnhozXQ=="],
+    "@aztec-labs/key-store": ["@aztec-labs/key-store@6.2.0", "", { "dependencies": { "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/kv-store": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-WnXs5Pfws3yX3psqfyxgBnX1Up5unYI/2gkkAwof91BlCypdwqs0wqd8RDO56aAtzdEvAEaOgq6vS7mYqtv+4w=="],
 
-    "@aztec-labs/kv-store": ["@aztec-labs/kv-store@6.0.0", "", { "dependencies": { "@aztec-labs/foundation": "6.0.0", "@aztec-labs/native": "6.0.0", "@aztec-labs/sqlite3mc-wasm": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3", "idb": "^8.0.0", "lmdb": "^3.2.0", "msgpackr": "^1.11.2", "ohash": "^2.0.11", "ordered-binary": "^1.5.3" } }, "sha512-m+uaYuLLFigCUExG5T524raFVE1/n1AAHEDD2kJZgrCglZ4b/xJxsdIC2AswcVd+KyfBZ/5D9L9FS8K3pAQ+Ng=="],
+    "@aztec-labs/kv-store": ["@aztec-labs/kv-store@6.2.0", "", { "dependencies": { "@aztec-labs/foundation": "6.2.0", "@aztec-labs/native": "6.2.0", "@aztec-labs/sqlite3mc-wasm": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3", "idb": "^8.0.0", "lmdb": "^3.2.0", "msgpackr": "^1.11.2", "ohash": "^2.0.11", "ordered-binary": "^1.5.3" } }, "sha512-momzXHf/4CDkieb/C8nzVHSevfTgs7/vXaI+BbdJwPfCea3Y6PTaBPDV/ctcj1O5VNnXCB32Dx+P6rhjxKwsjw=="],
 
-    "@aztec-labs/native": ["@aztec-labs/native@6.0.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.0.0", "@aztec-labs/foundation": "6.0.0", "msgpackr": "^1.11.2" } }, "sha512-AOeklxbsbhIXnNRTBTt8nxHtuvUdJU0+q0+O5ZHYK8egapRmTGY3b6L/Li9/OLtX0iZ7b8j+GTbPIClPwqfEwA=="],
+    "@aztec-labs/native": ["@aztec-labs/native@6.2.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.2.0", "@aztec-labs/foundation": "6.2.0", "msgpackr": "^1.11.2" } }, "sha512-M65EI5AimH8YpbFWsUP++kXn/r7Imvcww6xLeoUmuKn5X1k0l/RnDVn1j9U4rfHAp4v4KUTrXrr0irI8r0F5SQ=="],
 
-    "@aztec-labs/noir-contracts.js": ["@aztec-labs/noir-contracts.js@6.0.0", "", { "dependencies": { "@aztec-labs/aztec.js": "6.0.0", "tslib": "^2.4.0" } }, "sha512-GpwQs3Cv7BgSXNc2RMmJqvJeHKjG6HeVhiSfelrWVAhERDE5pEMsEPb+LMmq/oMaNg9pPxxJUl/kr9VYYxqiTw=="],
+    "@aztec-labs/noir-contracts.js": ["@aztec-labs/noir-contracts.js@6.2.0", "", { "dependencies": { "@aztec-labs/aztec.js": "6.2.0", "tslib": "^2.4.0" } }, "sha512-zzQBhGoXE+MKIFO+BuVGCG8nY+GP0OudrvdcpZMSJWe6X/4r4oPLqOCnZip0USQg+NfJkbKyOEBexX3Ee5sdPQ=="],
 
-    "@aztec-labs/noir-protocol-circuits-types": ["@aztec-labs/noir-protocol-circuits-types@6.0.0", "", { "dependencies": { "@aztec-foundation/noir-acvm_js": "6.0.0", "@aztec-foundation/noir-noir_codegen": "6.0.0", "@aztec-foundation/noir-noirc_abi": "6.0.0", "@aztec-foundation/noir-types": "6.0.0", "@aztec-labs/blob-lib": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3", "change-case": "^5.4.4", "tslib": "^2.4.0" } }, "sha512-eFMF5cymCnc/1JdconGn2RXqnvCdrgA9e1xhVmI2zKWnceHtEw3/CpqUdh4lCwdcNV2lEzjtYj//JTlb4uNlZw=="],
+    "@aztec-labs/noir-protocol-circuits-types": ["@aztec-labs/noir-protocol-circuits-types@6.2.0", "", { "dependencies": { "@aztec-foundation/noir-acvm_js": "6.2.0", "@aztec-foundation/noir-noir_codegen": "6.2.0", "@aztec-foundation/noir-noirc_abi": "6.2.0", "@aztec-foundation/noir-types": "6.2.0", "@aztec-labs/blob-lib": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3", "change-case": "^5.4.4", "tslib": "^2.4.0" } }, "sha512-z/w/IoM/dsSWNPpgcPg9peP7z8nA1suoAoN/EyHvOAS2wzWPb31J9652Y4pzAy35KldHKPuReeQXnlkDnd2hJQ=="],
 
-    "@aztec-labs/protocol-contracts": ["@aztec-labs/protocol-contracts@6.0.0", "", { "dependencies": { "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3", "lodash.chunk": "^4.2.0", "lodash.omit": "^4.5.0", "tslib": "^2.4.0" } }, "sha512-8wcD7vDKr7XxQDGpa1YOJTFioHmcRqQ7C5SNjs+3DWOQ37yqBWakkTJEcUOfTEwHElt5bzRmqKlOXhZFw8GzVA=="],
+    "@aztec-labs/protocol-contracts": ["@aztec-labs/protocol-contracts@6.2.0", "", { "dependencies": { "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3", "lodash.chunk": "^4.2.0", "lodash.omit": "^4.5.0", "tslib": "^2.4.0" } }, "sha512-qsyykW0kZMwymhw1wg0V/dUgzsDfCHfSX41FhIwCKHBspAnuoUKiJTPlzl4GVLzZeWW0f4lhG5tNv2H3X5KqJg=="],
 
-    "@aztec-labs/pxe": ["@aztec-labs/pxe@6.0.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.0.0", "@aztec-foundation/noir-acvm_js": "6.0.0", "@aztec-foundation/noir-noirc_abi": "6.0.0", "@aztec-foundation/noir-types": "6.0.0", "@aztec-labs/bb-prover": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/ethereum": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/key-store": "6.0.0", "@aztec-labs/kv-store": "6.0.0", "@aztec-labs/noir-protocol-circuits-types": "6.0.0", "@aztec-labs/protocol-contracts": "6.0.0", "@aztec-labs/simulator": "6.0.0", "@aztec-labs/standard-contracts": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3", "koa": "^2.16.1", "koa-router": "^13.1.1", "lodash.omit": "^4.5.0", "sha3": "^2.1.4", "tslib": "^2.4.0", "viem": "2.57.1" }, "bin": { "pxe": "dest/bin/index.js" } }, "sha512-tMGSyjF/2mmfl+ArbEqwEsGpKO3XdGeW2O22f/YqyZ8y7FmRh6J57RcuHneBwUKxsW+kNpSmT2ZexEpIW5SmuA=="],
+    "@aztec-labs/pxe": ["@aztec-labs/pxe@6.2.0", "", { "dependencies": { "@aztec-foundation/bb.js": "6.2.0", "@aztec-foundation/noir-acvm_js": "6.2.0", "@aztec-foundation/noir-noirc_abi": "6.2.0", "@aztec-foundation/noir-types": "6.2.0", "@aztec-labs/bb-prover": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/ethereum": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/key-store": "6.2.0", "@aztec-labs/kv-store": "6.2.0", "@aztec-labs/noir-protocol-circuits-types": "6.2.0", "@aztec-labs/protocol-contracts": "6.2.0", "@aztec-labs/simulator": "6.2.0", "@aztec-labs/standard-contracts": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3", "koa": "^2.16.1", "koa-router": "^13.1.1", "lodash.omit": "^4.5.0", "sha3": "^2.1.4", "tslib": "^2.4.0", "viem": "2.57.1" }, "bin": { "pxe": "dest/bin/index.js" } }, "sha512-c+1c6QRSlsxtwM0WVOGOBcAAZADRkNQ4RE645WD+dViTF8sIKVcim/RBaAWLZdj5Ly1V2XmlEPL1FqRRZZ9QKQ=="],
 
-    "@aztec-labs/simulator": ["@aztec-labs/simulator@6.0.0", "", { "dependencies": { "@aztec-foundation/bb-avm-sim": "6.0.0", "@aztec-foundation/cdb": "6.0.0", "@aztec-foundation/ipc-runtime": "6.0.0", "@aztec-foundation/noir-acvm_js": "6.0.0", "@aztec-foundation/noir-noirc_abi": "6.0.0", "@aztec-foundation/noir-types": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/protocol-contracts": "6.0.0", "@aztec-labs/standard-contracts": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "@aztec-labs/telemetry-client": "6.0.0", "@aztec-labs/world-state": "6.0.0", "buffer": "^6.0.3", "lodash.clonedeep": "^4.5.0", "lodash.merge": "^4.6.2", "msgpackr": "^1.11.2", "tslib": "^2.4.0" } }, "sha512-8bIdXV4qGSzSrfAEtwKBdAt+38yDJUbK2L2d5vLqj19bUtxr1yyWH569q9ktxel5CtuPpzUX4iUmDVMRDDC8ig=="],
+    "@aztec-labs/simulator": ["@aztec-labs/simulator@6.2.0", "", { "dependencies": { "@aztec-foundation/bb-avm-sim": "6.2.0", "@aztec-foundation/cdb": "6.2.0", "@aztec-foundation/ipc-runtime": "6.2.0", "@aztec-foundation/noir-acvm_js": "6.2.0", "@aztec-foundation/noir-noirc_abi": "6.2.0", "@aztec-foundation/noir-types": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/protocol-contracts": "6.2.0", "@aztec-labs/standard-contracts": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "@aztec-labs/telemetry-client": "6.2.0", "@aztec-labs/world-state": "6.2.0", "buffer": "^6.0.3", "lodash.clonedeep": "^4.5.0", "lodash.merge": "^4.6.2", "msgpackr": "^1.11.2", "tslib": "^2.4.0" } }, "sha512-uL4WjR5vwVxYg15iLw1inmeacgFGPHHQpiVAVD2KY2C3x2R5HCtnGNiZRKUN8Z3JQaiahROt5McU/No3/aPsgQ=="],
 
-    "@aztec-labs/sqlite3mc-wasm": ["@aztec-labs/sqlite3mc-wasm@6.0.0", "", {}, "sha512-DfzTFTCGdAJA7yNvxm7/xxno6IwuD+yX5dqp3re95Aav8sFgRx/zXaAWjsVmMAr40pzd+bFsKgxcQffr8kI0RA=="],
+    "@aztec-labs/sqlite3mc-wasm": ["@aztec-labs/sqlite3mc-wasm@6.2.0", "", {}, "sha512-cCBUR1qwc1ZgfDtlA7srnbNMoFfTZ/pRVI3I7TJ+CMKh9XRgtiHtxE/wkZhNJm7zs9AQiW9cKLEUC0jp5KqfXA=="],
 
-    "@aztec-labs/standard-contracts": ["@aztec-labs/standard-contracts@6.0.0", "", { "dependencies": { "@aztec-labs/foundation": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-Mm5oi7A5nkj+GOhchRm6ZOdt1Y8LuczcaQflenRxmmaqdxE2NlwE/mR6jXLL9rSkLy80Tb8cW8CHkVv/2fso2A=="],
+    "@aztec-labs/standard-contracts": ["@aztec-labs/standard-contracts@6.2.0", "", { "dependencies": { "@aztec-labs/foundation": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3", "tslib": "^2.4.0" } }, "sha512-NS2IOdMLomYCVm3qWNoI8Ww7TUmmP0hZRzJlCNk06c2Y3sPPNn2FQD8+q1kir3+crqRh41WoIOzLYBQb3dR9Dw=="],
 
-    "@aztec-labs/stdlib": ["@aztec-labs/stdlib@6.0.0", "", { "dependencies": { "@aws-sdk/client-s3": "^3.892.0", "@aztec-foundation/bb.js": "6.0.0", "@aztec-foundation/noir-noirc_abi": "6.0.0", "@aztec-labs/blob-lib": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/ethereum": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@google-cloud/storage": "^7.15.0", "axios": "^1.15.1", "buffer": "^6.0.3", "json-stringify-deterministic": "1.0.12", "lodash.chunk": "^4.2.0", "lodash.isequal": "^4.5.0", "lodash.omit": "^4.5.0", "lodash.times": "^4.3.2", "msgpackr": "^1.11.2", "pako": "^2.1.0", "tslib": "^2.4.0", "viem": "2.57.1", "zod": "~4.4.3" } }, "sha512-WlPWs/gxxgrzoHZF1lz0aEMqOg3elHh4S5F8h4kOZsITnMscrmN55vyUd8ubxq3pnKQGWCZPN6A6OpEv/rnaQw=="],
+    "@aztec-labs/stdlib": ["@aztec-labs/stdlib@6.2.0", "", { "dependencies": { "@aws-sdk/client-s3": "^3.892.0", "@aztec-foundation/bb.js": "6.2.0", "@aztec-foundation/noir-noirc_abi": "6.2.0", "@aztec-labs/blob-lib": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/ethereum": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@google-cloud/storage": "^7.15.0", "axios": "^1.15.1", "buffer": "^6.0.3", "json-stringify-deterministic": "1.0.12", "lodash.chunk": "^4.2.0", "lodash.isequal": "^4.5.0", "lodash.omit": "^4.5.0", "lodash.times": "^4.3.2", "msgpackr": "^1.11.2", "pako": "^2.1.0", "tslib": "^2.4.0", "viem": "2.57.1", "zod": "~4.6.7" } }, "sha512-S/1OaqNo4ouTzqR/WoPSabRP64po+nuNbQJzjlviFdE4n0uBAEPWU4cYGPxloJCoTTKGbB56eM8BrpXK0Wfyng=="],
 
-    "@aztec-labs/telemetry-client": ["@aztec-labs/telemetry-client@6.0.0", "", { "dependencies": { "@aztec-labs/foundation": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "@opentelemetry/api": "^1.9.0", "@opentelemetry/api-logs": "^0.55.0", "@opentelemetry/core": "^1.28.0", "@opentelemetry/exporter-logs-otlp-http": "^0.55.0", "@opentelemetry/exporter-metrics-otlp-http": "^0.55.0", "@opentelemetry/exporter-trace-otlp-http": "^0.55.0", "@opentelemetry/host-metrics": "^0.36.2", "@opentelemetry/otlp-exporter-base": "^0.55.0", "@opentelemetry/resource-detector-gcp": "^0.32.0", "@opentelemetry/resources": "^1.28.0", "@opentelemetry/sdk-logs": "^0.55.0", "@opentelemetry/sdk-metrics": "^1.28.0", "@opentelemetry/sdk-trace-node": "^1.28.0", "@opentelemetry/semantic-conventions": "^1.28.0", "prom-client": "^15.1.3", "viem": "2.57.1" } }, "sha512-4N7zXJq5mszC+BFQcDjiOLWK0xoyWcUX8olPtR+EBxRsv1wjy2s6VMrR15t0NV488tzoCTEw4VYnWiTcWbAZ0Q=="],
+    "@aztec-labs/telemetry-client": ["@aztec-labs/telemetry-client@6.2.0", "", { "dependencies": { "@aztec-labs/foundation": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "@opentelemetry/api": "^1.9.0", "@opentelemetry/api-logs": "^0.55.0", "@opentelemetry/core": "^1.28.0", "@opentelemetry/exporter-logs-otlp-http": "^0.55.0", "@opentelemetry/exporter-metrics-otlp-http": "^0.55.0", "@opentelemetry/exporter-trace-otlp-http": "^0.55.0", "@opentelemetry/host-metrics": "^0.36.2", "@opentelemetry/otlp-exporter-base": "^0.55.0", "@opentelemetry/resource-detector-gcp": "^0.32.0", "@opentelemetry/resources": "^1.28.0", "@opentelemetry/sdk-logs": "^0.55.0", "@opentelemetry/sdk-metrics": "^1.28.0", "@opentelemetry/sdk-trace-node": "^1.28.0", "@opentelemetry/semantic-conventions": "^1.28.0", "prom-client": "^15.1.3", "viem": "2.57.1" } }, "sha512-hgOQj1EY9Upa4syQjM49x2NHYQtKNsmWCmTuGdYQX6pCh5B/SyOBBTF1WnUmpKRAC3/wyQ9VcLujhUKhFemU9A=="],
 
-    "@aztec-labs/wallet-sdk": ["@aztec-labs/wallet-sdk@6.0.0", "", { "dependencies": { "@aztec-labs/aztec.js": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/entrypoints": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/pxe": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "buffer": "^6.0.3" } }, "sha512-ajGv23qmEC/t213v9GVm+deGM7LWl89q8maayoTH3TX7sJwZQ9P6Rxyw/P142iPoWCQ307MP2d0Dcntj/CImsA=="],
+    "@aztec-labs/wallet-sdk": ["@aztec-labs/wallet-sdk@6.2.0", "", { "dependencies": { "@aztec-labs/aztec.js": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/entrypoints": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/pxe": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "buffer": "^6.0.3" } }, "sha512-Y8P3g0aBzhnOwG8AhIaPLLzDQR5j1OP2wkuFyFbXSgN3QPhWj9OAV6KQbJK3IV5DusoXUh5y3gEeHywf3AS/oA=="],
 
-    "@aztec-labs/wallets": ["@aztec-labs/wallets@6.0.0", "", { "dependencies": { "@aztec-labs/accounts": "6.0.0", "@aztec-labs/aztec.js": "6.0.0", "@aztec-labs/entrypoints": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/kv-store": "6.0.0", "@aztec-labs/pxe": "6.0.0", "@aztec-labs/standard-contracts": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "@aztec-labs/wallet-sdk": "6.0.0", "buffer": "^6.0.3" } }, "sha512-VImHZVaiyz+c7XTBtjA+jSo0eAz7dciPdcAuBEDxOsuzNt8Tmt3hAevHReTC3lQ6rnjpP6qdcX40p1ztGkeW+A=="],
+    "@aztec-labs/wallets": ["@aztec-labs/wallets@6.2.0", "", { "dependencies": { "@aztec-labs/accounts": "6.2.0", "@aztec-labs/aztec.js": "6.2.0", "@aztec-labs/entrypoints": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/kv-store": "6.2.0", "@aztec-labs/pxe": "6.2.0", "@aztec-labs/standard-contracts": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "@aztec-labs/wallet-sdk": "6.2.0", "buffer": "^6.0.3" } }, "sha512-S98NZYhBO7IBnENlW6anW4b+Ke76tCy0mtVKKqpBwSwbeR9MrsshMooO5p1bW+23OuL0b2g0BVM8vekPHXi0Eg=="],
 
-    "@aztec-labs/world-state": ["@aztec-labs/world-state@6.0.0", "", { "dependencies": { "@aztec-foundation/wsdb": "6.0.0", "@aztec-labs/constants": "6.0.0", "@aztec-labs/foundation": "6.0.0", "@aztec-labs/protocol-contracts": "6.0.0", "@aztec-labs/stdlib": "6.0.0", "@aztec-labs/telemetry-client": "6.0.0", "msgpackr": "^1.11.2", "tslib": "^2.4.0", "zod": "~4.4.3" } }, "sha512-tIjOpaR0+x+XTsYKyA3btaD0Hpt10iWgyQVfa+auZvu+arSceUnhTYioZS8JKsIROxmqbV+/soGXglLwv/XszQ=="],
+    "@aztec-labs/world-state": ["@aztec-labs/world-state@6.2.0", "", { "dependencies": { "@aztec-foundation/ipc-runtime": "6.2.0", "@aztec-foundation/wsdb": "6.2.0", "@aztec-labs/constants": "6.2.0", "@aztec-labs/foundation": "6.2.0", "@aztec-labs/protocol-contracts": "6.2.0", "@aztec-labs/stdlib": "6.2.0", "@aztec-labs/telemetry-client": "6.2.0", "msgpackr": "^1.11.2", "tslib": "^2.4.0", "zod": "~4.6.7" } }, "sha512-JSEs7vIj2FQK204GFLKygG6NvUBg5R++WEn7VG3nnmfzxfiwiyC5uFbN1JMHAXAtfbEBry+K7F+ghEQ4NblmRA=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
@@ -1332,9 +1332,21 @@
 
     "@aztec-foundation/bb.js/commander": ["commander@12.1.0", "", {}, "sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA=="],
 
+    "@aztec-labs/aztec.js/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
     "@aztec-labs/bb-prover/commander": ["commander@12.1.0", "", {}, "sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA=="],
 
+    "@aztec-labs/entrypoints/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
     "@aztec-labs/ethereum/dotenv": ["dotenv@16.6.1", "", {}, "sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow=="],
+
+    "@aztec-labs/ethereum/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@aztec-labs/foundation/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@aztec-labs/stdlib/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@aztec-labs/world-state/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "@opentelemetry/core/@opentelemetry/semantic-conventions": ["@opentelemetry/semantic-conventions@1.28.0", "", {}, "sha512-lp4qAiMTD4sNWW4DbKLBkfiMZ4jbAboJIGOQr5DvciMRI494OapieI9qiODpOt0XBr1LjIDy1xAGAnVs5supTA=="],
 

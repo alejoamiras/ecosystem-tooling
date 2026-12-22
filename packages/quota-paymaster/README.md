@@ -9,8 +9,8 @@ users transact without ever bridging. The contract is app-agnostic: all app-spec
 | | |
 |---|---|
 | Contract | `QuotaFpc` (Noir); one class id per Aztec version, recorded in `known-deployments.json` |
-| Lineage | Vendored from the live Aztec 5.0.1 mainnet deployment, whose class id (`0x115cfdfd…62fc`) is verified against the chain. The Aztec 6 source differs from it only by enumerated, reviewed edits (the 1h bootstrap delay, and a `pub` note struct aztec-nr 6 requires); its compiled class id at 6.0.0 (`0x238e36a7…1ab8`) is verified against the public Aztec testnet (current and original class id of a verification-only instance, read back on 2026-10-23), and CI also reads it back from a local Aztec node |
-| Versioning | Lockstep with Aztec: package `6.0.0` targets Aztec `6.0.0` (`@aztec-labs/*` and `@aztec-foundation/*` both `6.0.0`), published under `latest` |
+| Lineage | Vendored from the live Aztec 5.0.1 mainnet deployment, whose class id (`0x115cfdfd…62fc`) is verified against the chain. The Aztec 6 source differs from it only by enumerated, reviewed edits (the 1h bootstrap delay, and a `pub` note struct aztec-nr 6 requires); its compiled class id at 6.2.0 (`0x1f27cc4b…06f0`) is a local pin that CI reads back from a local Aztec node, not verified against a public chain. The 6.0.0 one (`0x238e36a7…1ab8`) is verified against the public Aztec testnet |
+| Versioning | Lockstep with Aztec: package `6.2.0` targets Aztec `6.2.0` (`@aztec-labs/*` and `@aztec-foundation/*` both `6.2.0`), published under `latest`. The paymaster must be deployed from the same class id as the package: 6.2.0's differs from 6.0.0's, and a `-revision.N` keeps its base's |
 | Bootstrap | A fresh deployment is inert for its first hour (aztec-nr's 3600s minimum delay): the policy reads all zeros and sponsors nothing |
 | SDK | Browser-safe root export; Node-only `./operator` export |
 

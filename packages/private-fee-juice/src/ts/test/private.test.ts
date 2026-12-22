@@ -7,8 +7,9 @@ import type { AztecAddress } from '@aztec-labs/stdlib/aztec-address';
 import type { EmbeddedWallet } from '@aztec-labs/wallets/embedded';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import canonical from '../../../canonical-deployment.json' with { type: 'json' };
 import type { PrivateFPCContract } from '../../artifacts/PrivateFPC.js';
-import { FPCFeePaymentMethod } from '../fee-payment-methods/index.js';
+import { FPCFeePaymentMethod, PrivateMintAndPayFeePaymentMethod } from '../fee-payment-methods/index.js';
 import { registerPrivateContract } from '../utils/deploy.js';
 import { estimateGasSettings, maxGasCostFor } from '../utils/gas.js';
 
@@ -205,6 +206,56 @@ describe('Private FPC', () => {
           from: bob,
         }),
       ).rejects.toThrow();
+    },
+    TEST_TIMEOUT,
+  );
+});
+
+// The suite above uses its own salt and no prover. This one proves with the current bb against the frozen
+// contract at the address users fund: a client that stops serving its oracles, or can no longer prove it, fails here.
+// The set-up stays in the test because hooks have a shorter timeout.
+describe('canonical PrivateFPC, prover on', () => {
+  it(
+    'mint_and_pay_fee takes a new deposit, then pay_fee spends the balance that remains',
+    async () => {
+      const {
+        aztecNode,
+        wallet,
+        deployer: alice,
+      } = await createLocalNetworkContext({
+        nodeUrl: LOCAL_AZTEC_NODE_URL,
+        wallet: { dataDirectory: 'pxe-test-canonical', proverEnabled: true },
+      });
+      const fpc = await registerPrivateContract(wallet, Fr.fromString(canonical.salt), { assertCanonical: true });
+      const token = await deploySponsoredApp(wallet);
+      const mineBlock = () => produceL2Block(wallet, token);
+      await fundL2AddressWithFeeJuiceFromL1(aztecNode, wallet, fpc.address, {
+        claimTxSender: alice,
+        produceL2Block: mineBlock,
+        loggerName: 'test:canonical-fund',
+      });
+
+      const sponsor = async (paymentMethod: FPCFeePaymentMethod | PrivateMintAndPayFeePaymentMethod) => {
+        const { result: before } = await fpc.methods.balance_of(alice).simulate({ from: alice });
+        const call = token.methods.mint_privately(alice, alice, 1n);
+        const gasSettings = await estimateGasSettings(call, { aztecNode, from: alice, paymentMethod });
+        const { receipt } = await call.send({ from: alice, fee: { paymentMethod, gasSettings } });
+        expect(receipt.hasExecutionSucceeded()).toBe(true);
+        const { result: after } = await fpc.methods.balance_of(alice).simulate({ from: alice });
+        return { change: after - before, maxGasCost: maxGasCostFor(gasSettings.maxFeesPerGas, gasSettings.gasLimits) };
+      };
+
+      const salt = Fr.random();
+      const { secret, claimAmount, leafIndex } = await bridgeForMint(aztecNode, fpc.address, alice, salt, mineBlock, {
+        loggerName: 'test:canonical-mint',
+      });
+      const minted = await sponsor(
+        new PrivateMintAndPayFeePaymentMethod(fpc.address, claimAmount, secret, salt, leafIndex),
+      );
+      expect(minted.change).toBe(claimAmount - minted.maxGasCost);
+
+      const spent = await sponsor(new FPCFeePaymentMethod(fpc.address));
+      expect(spent.change).toBe(-spent.maxGasCost);
     },
     TEST_TIMEOUT,
   );

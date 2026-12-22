@@ -33,10 +33,11 @@ function activelyPublished() {
 test('every release-ready package has its full build/check wiring', () => {
   for (const pkg of RELEASE_READY) {
     assert.match(releaseYml, new RegExp(`packages/${pkg}`), `${pkg}: no reference at all in release.yml`);
-    // A build-step block (either the bun build line or the compile subshell).
+    // A build-step block: the bun build line, or the compile subshell. private-fee-juice must use the former, since
+    // its contract is frozen and only its own build script stages it.
     assert.ok(
       releaseYml.includes(`bun run --cwd packages/${pkg} build`) ||
-        releaseYml.includes(`cd packages/${pkg} && aztec compile`),
+        (pkg !== 'private-fee-juice' && releaseYml.includes(`cd packages/${pkg} && aztec compile`)),
       `${pkg}: no "Build all packages" block — RELEASE_PACKAGES loops would find no tarball`,
     );
     // The verify-tarball invocation must name it…
@@ -169,6 +170,19 @@ test('the release build still asserts quota-paymaster lineage on the packed arti
     /run: bun run --cwd packages\/quota-paymaster verify:lineage/,
     'release.yml lost the post-build lineage assertion',
   );
+});
+
+test('the frozen private-fee-juice contract keeps its toolchain and its release check', () => {
+  const callers = [releaseYml, readFileSync(join(ROOT, '.github/workflows/private-fee-juice.yml'), 'utf8')];
+  for (const yml of callers) {
+    assert.match(
+      yml,
+      /package-dir: packages\/private-fee-juice\n {6}noir-version-file: packages\/private-fee-juice\/canonical-deployment\.json\n/,
+      "the Noir job must install the contract's own Aztec version",
+    );
+  }
+  assert.doesNotMatch(releaseYml, /cd packages\/private-fee-juice && aztec compile/);
+  assert.match(releaseYml, /run: bun run --cwd packages\/private-fee-juice verify:package/);
 });
 
 test('the notes renderer reads the publish set from its OWN job step, not from needs', () => {

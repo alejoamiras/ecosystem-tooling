@@ -11,14 +11,9 @@ import { PrivateFPCContractArtifact } from '../src/artifacts/PrivateFPC.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const packageJson = JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf-8'));
-const AZTEC_VERSION =
-  packageJson.dependencies?.['@aztec-labs/aztec.js'] ?? packageJson.devDependencies?.['@aztec-labs/aztec.js'];
-
-if (!AZTEC_VERSION) {
-  console.error('Error: Could not determine Aztec version from package.json.');
-  process.exit(1);
-}
+const readJson = (path: string) => JSON.parse(readFileSync(join(__dirname, path), 'utf-8'));
+const canonical = readJson('../canonical-deployment.json');
+const sdkVersion = readJson('../package.json').peerDependencies['@aztec-labs/aztec.js'];
 
 async function computePrivateAddress(salt: Fr): Promise<AztecAddress> {
   const instance = await getContractInstanceFromInstantiationParams(PrivateFPCContractArtifact, {
@@ -45,7 +40,8 @@ async function main() {
 ========================================
   Address:            ${address.toString()}
   Salt:               ${salt.toString()}
-  Compiled with Aztec: ${AZTEC_VERSION}
+  Compiled with Aztec: ${canonical.aztecVersion} (frozen build)
+  Canonical address:  ${canonical.expectedAddress}
 
   No deployment needed — fully private, deterministic address.
 
@@ -53,19 +49,21 @@ async function main() {
   !!              DANGER                !!
   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-  This address is ONLY valid for Aztec version ${AZTEC_VERSION}
+  This address belongs to THESE compiled bytes and THIS salt.
 
-  The address is derived from compiled bytecode. A different
-  Aztec version produces different bytecode, which means a
-  COMPLETELY DIFFERENT address. If you bridge funds to the
-  wrong address, they are PERMANENTLY LOST. There is no
-  recovery mechanism.
+  Another build of the contract, or another salt, has a COMPLETELY
+  DIFFERENT address. If you bridge funds to the wrong address, they
+  are PERMANENTLY LOST. There is no recovery mechanism.
 
-  BEFORE sending any funds, verify the target network version:
+  BEFORE sending any funds:
+  - Compare the address above with the canonical one, unless you
+    chose your own salt on purpose.
+  - Check that the network runs an Aztec version this contract is
+    tested with: ${[...new Set([canonical.aztecVersion, sdkVersion])].join(' or ')} (on local networks). Another one,
+    a later minor included, may not accept it:
     curl -s -X POST <NODE_URL> -H 'Content-Type: application/json' \\
       -d '{"jsonrpc":"2.0","method":"node_getNodeInfo","id":1,"params":[]}' \\
       | jq .result.nodeVersion
-  Expected: ${AZTEC_VERSION}
   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
   Next steps to start using the FPC:

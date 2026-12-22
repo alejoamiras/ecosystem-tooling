@@ -1,6 +1,8 @@
 {
-  "$comment": "Canonical PrivateFPC deployment parameters. The address is derived from compiled bytecode + salt: it is ONLY valid for the exact aztecVersion below (see README DANGER block — funds sent to a stale address are unrecoverable). The canonical salt is a fixed project constant from 5.0.0 onward; rc-era computations used operator-local salts and are not canonical. Machine-asserted by src/ts/test/canonical.test.ts — regenerate via `PRIVATE_FPC_SALT=<salt> bun run compute` after any Aztec version bump and update this file in the same commit.",
+  "$comment": "Canonical PrivateFPC deployment, a frozen contract build: the address derives from its compiled bytes + salt, and funds bridged to a wrong address are unrecoverable (README DANGER block). aztecVersion is the Aztec version the CONTRACT was compiled with, not the version of this package, of the client or of a network: do not compare it with one. artifactSha256 is the sha256 of target/private_contract-PrivateFPC.json. Asserted by src/ts/test/canonical.test.ts.",
   "aztecVersion": "6.0.0",
   "salt": "0x0000000000000000000000000000000000000000000000000000000000000001",
-  "expectedAddress": "0x0516ebb4f9c7988eb3cf6dd9459a47556f7a92db06b17cfa47ffb37fd35c6915"
+  "expectedAddress": "0x0516ebb4f9c7988eb3cf6dd9459a47556f7a92db06b17cfa47ffb37fd35c6915",
+  "classId": "0x2288f65803e51d4b0be2242b33fd2ce79a73560128a2902b0a3be25f6d380c90",
+  "artifactSha256": "bc1e27b0cfb48c8c1483071453288a27e302283c5da5fa40869a179a41079bde"
 }

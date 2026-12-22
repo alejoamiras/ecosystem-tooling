@@ -1,6 +1,6 @@
 {
   "$comment": "Known QuotaFpc deployments + the provenance record consumed by scripts/verify-lineage.ts. Two class ids have been read back from a public chain: mainnet.classId (Aztec 5.0.1, on mainnet) and the compiled 6.0.0 entry's (on the public testnet; its verification block). Every other compiled[<aztecVersion>] entry is a class id this repo compiled and reviewed for a later Aztec version: a local pin, not proof of any public deployment; localNodeVerification, where present, records that a disposable local node derived that class (current and original) from the shipped artifact. verify:lineage asserts the compiled artifact matches the anchor for the root config.aztecVersion. currentAztecVersion is the Aztec version this package build targets (swept by bump-aztec.ts, asserted equal to config.aztecVersion by verify:lineage): the deploy guard accepts only its anchor.",
-  "currentAztecVersion": "6.0.0",
+  "currentAztecVersion": "6.2.0",
   "mainnet": {
     "name": "Dark Forest quota paymaster (reference deployment — NOT this package's to operate)",
     "address": "0x0572042f6b9a6e6d33077a15c203ca81006ae162eab322efe32eeaffff5729d4",
@@ -46,6 +46,16 @@
         "test": "src/ts/test/integration/class-id-chain.test.ts",
         "date": "2026-10-22"
       }
+    },
+    "6.2.0": {
+      "classId": "0x1f27cc4b031d7b8b9c8c7f6575285d822e2567b7efd8e135dfb50311cf3b06f0",
+      "verifiedAgainstChain": false,
+      "toolchain": "aztec CLI 6.2.0 (aztec compile; nargo 1.0.0; installed from aztec-toolchain.lock.json); reproduced by two independent compiles",
+      "localNodeVerification": {
+        "method": "deploy on aztec start --local-network; node_getContract current+original",
+        "test": "src/ts/test/integration/class-id-chain.test.ts",
+        "date": "2026-12-22"
+      }
     }
   },
   "provenance": {
@@ -61,8 +71,8 @@
     "vendoredSha256": {
       "src/nr/quota_fpc/src/main.nr": "670045ede1e7a1d96ffec72cc81cde5a271580097810af6f738d1757c3afcf32",
       "src/nr/fpc_test_target/src/main.nr": "c4cbf5fe6d6e8417a24321936ed3de19bee7d5a2c8e2b490cf027f178cedf52b",
-      "src/nr/quota_fpc/Nargo.toml": "c0b000a2fe02ba212e7e8e0d8160491e044013eeee068ad02a8ce893df5e4905",
-      "src/nr/fpc_test_target/Nargo.toml": "21d9ad19a6c742c613e2aab45e42973040f86af145c82da1509bd0ec024c848d"
+      "src/nr/quota_fpc/Nargo.toml": "5f69bf6d5e5841583de728fdd7db9c93c8117fed40f02b76833804327817b978",
+      "src/nr/fpc_test_target/Nargo.toml": "4d756773d4d84e9d1330864a66ce86f2c765eaf605936b4a760dafeae1fdb475"
     },
     "allowedDeviations": [
       "src/nr/quota_fpc/src/main.nr: exactly one added `pub mod test;` registration line (proven class-id-neutral by the Phase-1 spike; re-proven by every verify:lineage run)",
