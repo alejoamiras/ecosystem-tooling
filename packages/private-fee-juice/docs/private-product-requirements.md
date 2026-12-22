@@ -1,8 +1,9 @@
 # Private FPC — Product Requirements Document
 
-**Version**: 1.6
+**Version**: 1.8
 **Status**: Active
-**Target Aztec Version**: 6.0.0
+**Target Aztec Version**: 6.2.0
+**Contract Build (frozen)**: Aztec 6.0.0
 **Audience**: Implementation Engineers
 **Date**: May 2026
 
@@ -239,7 +240,9 @@ The method is annotated `#[contract_library_method]` and re-exported from Privat
 
 No traditional deployment required. The `PrivateFPC` contract has no public functions, so its class does not need to be published to the class registry. The FPC address is computed deterministically from its class hash and initialization hash. Users interact with it privately by address.
 
-The canonical deployment parameters (salt + expected address for the pinned Aztec version) live in `canonical-deployment.json`, which ships as an importable package subpath (`@alejoamiras/private-fee-juice/canonical-deployment.json`). `registerPrivateContract(wallet, salt, { assertCanonical: true })` verifies the provided salt and the derived address against that record BEFORE registering, throwing (fail closed) on any mismatch so a wrong salt/address never mutates PXE state — funds bridged to a stale/non-canonical address are unrecoverable. The check is opt-in (default off); operators using their own non-canonical salt simply omit it.
+**The contract is frozen at its Aztec 6.0.0 build.** The address depends on the compiled bytes, and all users share one anonymity set at it, so a package that targets a later Aztec version ships the same file, and only the SDK moves. The freeze ends when Aztec's client no longer accepts the file (its oracle major version changes, for example) or when the contract needs a fix. A new address or a new file is the owner's decision, and balances at the old address then need the last client that accepts it.
+
+The canonical deployment parameters (salt, expected address, class id and file hash of the frozen build, whose Aztec version is `aztecVersion`) live in `canonical-deployment.json`, which ships as an importable package subpath (`@alejoamiras/private-fee-juice/canonical-deployment.json`). `registerPrivateContract(wallet, salt, { assertCanonical: true })` verifies the provided salt and the derived address against that record BEFORE registering, throwing (fail closed) on any mismatch so a wrong salt/address never mutates PXE state — funds bridged to a stale/non-canonical address are unrecoverable. The check is opt-in (default off); operators using their own non-canonical salt simply omit it.
 
 The FPC's public FeeJuice balance (used to pay sequencers) is funded separately via `FeeJuicePortal.depositToAztecPublic` targeting the FPC address directly, followed by `FeeJuice.claim` — the same flow used by the Metered FPC.
 
@@ -254,7 +257,7 @@ The FPC's public FeeJuice balance (used to pay sequencers) is funded separately 
 | `mint SUCCESS → pay_fee`                        | `mint()` + `pay_fee()`  | Bridge claim credited as FJ; subsequent sponsored tx succeeds; FPC FJ balance decreases; user FJ balance decreases by max gas cost | Planned |
 | `mint double-spend REVERT`                      | `mint()` (second call)  | Second call reverts — FPC-scoped nullifier already exists                                                                          | Planned |
 | `mint wrong claimer REVERT`                     | `mint()` (wrong sender) | Reverts — reconstructed FeeJuice nullifier doesn't exist in tree                                                                   | Planned |
-| `mint_and_pay_fee SUCCESS`                      | `mint_and_pay_fee()`    | Bridge claim credited as FJ minus max gas cost; FPC sponsors the tx; user FJ balance = `amount - max_gas_cost`                     | Planned |
+| `mint_and_pay_fee SUCCESS`                      | `mint_and_pay_fee()`    | Bridge claim credited as FJ minus max gas cost; FPC sponsors the tx; user FJ balance = `amount - max_gas_cost`                     | Covered |
 | `mint_and_pay_fee amount < max_gas_cost REVERT` | `mint_and_pay_fee()`    | Reverts with "Amount too low to cover gas cost" when `amount < max_gas_cost`                                                       | Planned |
 | `mint_and_pay_fee amount == max_gas_cost`       | `mint_and_pay_fee()`    | Succeeds; user receives zero FJ credit (all consumed as fee)                                                                       | Planned |
 
@@ -301,3 +304,4 @@ The FPC's public FeeJuice balance (used to pay sequencers) is funded separately 
 | 1.5.3   | 2026-07-16 | Updated Target Aztec Version from `5.0.0` to `5.0.1` (upstream patch). No package-local API changes: `set_as_fee_payer()` already runs pre-`end_setup()` (satisfies the new non-revertible-phase assert, #24479); no note-history validation helpers in use (#24644). Canonical deployment parameters regenerated for the 5.0.1 artifact. |
 | 1.6     | 2026-07-17 | **SDK security hardening** (features → minor bump; deferred audit findings `audit/security/2026-07-16-shd501`, no release — rides the next version bump): F-001 — optional `maxAcceptableGasCost` ceiling on `estimateGasSettings` (client-side cap independent of the node, since the FPC deducts the full max with no refund) + a one-time warn when omitted; F-002 — opt-in `assertCanonical` on `registerPrivateContract` (fail-closed salt/address check before registering) + `canonical-deployment.json` exported as a package subpath. Packaging: deleted the unused `artifactRegistry` module (F-003) and stopped shipping the test-only `counter_contract` artifact/binding (F-004). No contract (`.nr`) changes; no default-behavior changes for existing callers. |
 | 1.7     | 2026-07-17 | **Test/benchmark vehicle swap** (test-only, no release): removed the local `counter_contract` Noir crate entirely and replaced it with the stock upstream noir-contracts.js `SimpleToken` as the sponsored application (`mint_privately`) in the integration test and benchmark. Removes a hand-maintained Noir crate; the stock contract is a devDependency and never built into `target/` or shipped. Benchmark method entries renamed `increment*` → `simple_token_mint_privately[_fpc[_mint_and_pay_fee]]` (baseline numbers reset — a token op is heavier than a counter tick); standalone `mint_private` unchanged. PrivateFPC canonical address unchanged (no `.nr` change). No spec-level / public-API / security-property changes. |
+| 1.8     | 2026-12-22 | **Contract frozen at its Aztec 6.0.0 build** while the SDK targets Aztec 6.2.0: same bytes, class id and canonical address as package 6.0.0. `canonical-deployment.json` gains `classId` and `artifactSha256`, and its `aztecVersion` now names the contract's build. `mint_and_pay_fee` success, then `pay_fee` from the remaining balance, is covered at the canonical address with real client proofs. No contract (`.nr`) or public-API changes. |

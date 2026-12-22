@@ -20,7 +20,8 @@ A Fee Payment Contract (FPC) for Aztec that enables private transaction fee spon
 │       ├── fee-payment-methods/     # Fee payment method classes
 │       ├── utils/                   # Utilities (gas, deploy)
 │       └── test/                    # Integration tests
-├── target/                          # Compiled contract artifacts
+├── contract-artifacts/              # The frozen contract file, by Aztec version
+├── target/                          # The frozen contract, staged by `bun run compile`
 ├── benchmarks/                      # Performance benchmarks
 └── docs/                            # Product requirements
 ```
@@ -30,8 +31,8 @@ A Fee Payment Contract (FPC) for Aztec that enables private transaction fee spon
 ### Prerequisites
 
 - [Aztec CLI](https://docs.aztec.network/getting_started) — version pinned by the repo root `package.json` `config.aztecVersion`
-- Node.js 22+
-- Yarn 1.22+
+- Node.js 24+ (the Aztec 6.2.0 CLI needs 26.12+)
+- Bun 1.4+
 
 ### Installation
 
@@ -42,13 +43,15 @@ bun install
 ### Compile Contracts
 
 ```bash
-# Full rebuild: compile Noir + generate TS bindings
+# Stage the frozen contract + generate TS bindings
 bun run ccc
 
 # Or step by step
-aztec compile
-aztec codegen target --outdir src/artifacts
+bun run compile
+bun run codegen
 ```
+
+The contract is frozen (see [Compute the address](#compute-the-address)), so `bun run compile` copies the published file and compiles nothing. `bun scripts/contract-artifact.ts rebuild` compiles `src/nr` and fails unless the result equals that file; it needs the Aztec CLI of the contract's version (`aztecVersion` in `canonical-deployment.json`), not the repo's.
 
 ## Testing
 
@@ -58,12 +61,11 @@ Start the Aztec sandbox:
 aztec start --local-network
 ```
 
-Run all tests:
+Run the tests. The two suites need different Aztec CLIs:
 
 ```bash
-bun run test        # Noir unit tests + JS integration tests
-bun run test:nr     # Noir unit tests only
-bun run test:js     # JS integration tests only
+bun run test:nr     # rebuild check + Noir unit tests, on the contract's Aztec version
+bun run test:js     # JS integration tests, on config.aztecVersion
 ```
 
 ## Deployment
@@ -72,7 +74,9 @@ PrivateFPC is a **fully private** contract — it has no public functions and no
 
 ### Compute the address
 
-**Canonical parameters** live in [`canonical-deployment.json`](canonical-deployment.json) — the fixed project salt and the expected address for the exact Aztec version this package targets. It is machine-asserted in CI (`src/ts/test/canonical.test.ts`), so the file cannot silently drift from the compiled artifact. Current canonical (Aztec 6.0.0): salt `0x…01`, address `0x0516ebb4f9c7988eb3cf6dd9459a47556f7a92db06b17cfa47ffb37fd35c6915`. The 6.0.0-rc.3 (`0x2e189d0c…6db4`), 6.0.0-rc.1 (`0x0b3bc795…3c08`) and Aztec 5.0.1 (`0x1a6d21ce…a1bc0`) addresses are stale.
+**Canonical parameters** live in [`canonical-deployment.json`](canonical-deployment.json): the fixed project salt, the expected address, and the contract build they belong to. CI asserts them against the shipped file (`src/ts/test/canonical.test.ts`). Current canonical (contract built with Aztec 6.0.0): salt `0x…01`, address `0x0516ebb4f9c7988eb3cf6dd9459a47556f7a92db06b17cfa47ffb37fd35c6915`. The 6.0.0-rc.3 (`0x2e189d0c…6db4`), 6.0.0-rc.1 (`0x0b3bc795…3c08`) and Aztec 5.0.1 (`0x1a6d21ce…a1bc0`) addresses are stale.
+
+**The contract is frozen at its Aztec 6.0.0 build.** The address derives from the compiled bytes, and everyone who uses it shares one anonymity set, so later package versions ship the same file and keep the address; only the TypeScript SDK follows new Aztec versions. The freeze ends when Aztec's client stops accepting this file, or when the contract needs a fix.
 
 To recompute yourself (or for a NON-canonical salt of your own):
 
@@ -81,7 +85,7 @@ To recompute yourself (or for a NON-canonical salt of your own):
    cp .env.example .env
    ```
 
-2. Compile the contracts (required on first run):
+2. Stage the contract and generate the bindings (required on first run):
    ```bash
    bun run ccc
    ```
@@ -91,7 +95,7 @@ To recompute yourself (or for a NON-canonical salt of your own):
    bun run compute
    ```
 
-> **DANGER:** The address is derived from compiled bytecode. A different Aztec version produces different bytecode and a **different address**. Sending funds to the wrong address means **unrecoverable loss**. Before using this address, verify the target network runs the same Aztec version as the one shown in the script output:
+> **DANGER:** The address belongs to these exact contract bytes and this salt. Another build or another salt has a **different address**, and funds sent to the wrong address are **lost for good**. Take the address from the `canonical-deployment.json` of the package you install. Before you send funds, check that the network runs Aztec 6: another major version may not run this contract. It is tested with the 6.0.0 and 6.2.0 clients, on local networks of the same version.
 > ```bash
 > curl -s -X POST <NODE_URL> -H 'Content-Type: application/json' \
 >   -d '{"jsonrpc":"2.0","method":"node_getNodeInfo","id":1,"params":[]}' \

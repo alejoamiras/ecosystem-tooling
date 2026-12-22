@@ -45,8 +45,8 @@
     ]
   },
   "config": {
-    "aztecFoundationVersion": "6.0.0",
-    "aztecVersion": "6.0.0"
+    "aztecFoundationVersion": "6.2.0",
+    "aztecVersion": "6.2.0"
   },
   "overrides": {
     "@noble/hashes": "1.8.0"
@@ -61,6 +61,6 @@
     "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }

@@ -46,14 +46,14 @@ describe('verifyAccountClassIds', () => {
 });
 
 describe('deploy lineage guard', () => {
-  test('the compiled artifact is the reviewed class for this Aztec version, and says it is chain-verified', async () => {
+  test('the compiled artifact is the reviewed class for this Aztec version, and says it is not chain-verified yet', async () => {
     // Same anchor verify:lineage enforces; deployQuotaFpc re-asserts it so an
-    // operator cannot deploy a locally drifted artifact. An Aztec bump flips this
+    // operator cannot deploy a locally drifted artifact. An Aztec bump sets this
     // to false until the new class is read back from a public chain.
     const { aztecVersion } = rootPackage.config;
     await expect(assertArtifactIsLineageClass()).resolves.toEqual({
       ...selectAnchor(knownDeployments, aztecVersion),
-      chainVerified: true,
+      chainVerified: false,
     });
   });
 });
