@@ -105,6 +105,18 @@ export function sweepNargoLine(line: string, target: string): { line: string; er
 }
 
 /**
+ * The aztec-nr version a package's contract compiles with: the bump target, unless the package ships a frozen
+ * contract, whose canonical-deployment.json then names it. A record without an exact version is an error: falling
+ * back to the target would move the contract's address.
+ */
+export function contractVersionOf(record: unknown, target: string): string | { error: string } {
+  if (record === undefined) return target;
+  const version = (record as { aztecVersion?: unknown } | null)?.aztecVersion;
+  if (typeof version === 'string' && EXACT_SEMVER.test(version)) return version;
+  return { error: `canonical-deployment.json has no exact aztecVersion (found ${JSON.stringify(version)})` };
+}
+
+/**
  * One edge of the registry closure walk. An Aztec-scoped dependency pinned to anything other
  * than its scope's target means upstream split a scope across versions; that must stop the bump
  * rather than install two copies.

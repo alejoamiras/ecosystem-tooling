@@ -6,6 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
+    "includes": ["**", "!packages/private-fee-juice/contract-artifacts"],
     "ignoreUnknown": true
   },
   "formatter": {

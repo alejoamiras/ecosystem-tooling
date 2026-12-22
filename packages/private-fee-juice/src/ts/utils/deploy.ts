@@ -58,7 +58,7 @@ export async function registerPrivateContract(
     if (!instance.address.equals(AztecAddress.fromStringUnsafe(canonicalDeployment.expectedAddress))) {
       throw new Error(
         `registerPrivateContract: derived address ${instance.address.toString()} does not match the canonical ` +
-          `address ${canonicalDeployment.expectedAddress} for Aztec ${canonicalDeployment.aztecVersion}. ` +
+          `address ${canonicalDeployment.expectedAddress} of the Aztec ${canonicalDeployment.aztecVersion} contract build. ` +
           'Refusing to register (assertCanonical: true).',
       );
     }

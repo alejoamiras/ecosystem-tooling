@@ -10,10 +10,14 @@
  * `@alejoamiras/*` pins must equal the version being published. The foundation version comes
  * from the root config; the argv Aztec version must equal the config's.
  *
+ * A package with a canonical-deployment.json ships a frozen contract, and these are the final bytes: both packed
+ * copies of the artifact and the packed record must be the ones in this repo.
+ *
  * Usage: bun scripts/assert-tarball-meta.ts <tarball> <expected-name> <expected-version> <aztec-version>
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { readAztecVersions } from './lib/aztec-scopes.ts';
@@ -27,7 +31,10 @@ if (!tarball || !expectedName || !expectedVersion || !aztecVersion) {
 
 const ROOT = join(import.meta.dir, '..');
 const versions = readAztecVersions(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).config);
-const manifest: Manifest = JSON.parse(execFileSync('tar', ['-xzOf', tarball, 'package/package.json']).toString());
+// The default maxBuffer is 1 MiB; a contract artifact is larger and would fail with ENOBUFS.
+const packed = (path: string): Buffer =>
+  execFileSync('tar', ['-xzOf', tarball, `package/${path}`], { maxBuffer: 64 * 1024 * 1024 });
+const manifest: Manifest = JSON.parse(packed('package.json').toString());
 const sourceDir = expectedName.replace(/^@alejoamiras\//, '');
 const source: Manifest = JSON.parse(readFileSync(join(ROOT, 'packages', sourceDir, 'package.json'), 'utf8'));
 
@@ -51,11 +58,28 @@ for (const section of DEP_SECTIONS) {
   }
 }
 
+const recordPath = join(ROOT, 'packages', sourceDir, 'canonical-deployment.json');
+const frozen = existsSync(recordPath);
+if (frozen) {
+  const record = readFileSync(recordPath);
+  const { artifactSha256 } = JSON.parse(record.toString());
+  const file = 'target/private_contract-PrivateFPC.json';
+  const artifact = packed(file);
+  const canonicalJson = (bytes: Buffer) => JSON.stringify(JSON.parse(bytes.toString()));
+  const sha256 = createHash('sha256').update(artifact).digest('hex');
+  if (!packed('canonical-deployment.json').equals(record))
+    errors.push('canonical-deployment.json is not the repo copy');
+  if (sha256 !== artifactSha256) errors.push(`${file} has sha256 ${sha256}, expected ${artifactSha256}`);
+  if (canonicalJson(packed(`dist/${file}`)) !== canonicalJson(artifact)) {
+    errors.push(`dist/${file} is not the same JSON as ${file}`);
+  }
+}
+
 if (errors.length > 0) {
   for (const e of errors) console.error(`  ✗ ${e}`);
   console.error(`assert-tarball-meta: ${tarball} FAILED`);
   process.exit(1);
 }
 console.log(
-  `  ✓ ${tarball}: ${manifest.name}@${manifest.version}, Aztec pins == ${aztecVersion} / foundation ${versions.aztecFoundationVersion}, internal pins == ${expectedVersion}`,
+  `  ✓ ${tarball}: ${manifest.name}@${manifest.version}, Aztec pins == ${aztecVersion} / foundation ${versions.aztecFoundationVersion}, internal pins == ${expectedVersion}${frozen ? ', frozen contract intact' : ''}`,
 );

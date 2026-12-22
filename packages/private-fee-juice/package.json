@@ -44,15 +44,14 @@
     "ccc": "bun run clean && bun run compile && bun run codegen",
     "clean": "rm -rf ./src/artifacts/* ./target ./dist codegenCache.json",
     "codegen": "aztec codegen target --outdir src/artifacts -f",
-    "compile": "aztec compile",
+    "compile": "bun scripts/contract-artifact.ts stage",
     "compute": "NODE_NO_WARNINGS=1 tsx scripts/compute.ts",
-    "test": "bun run test:nr && bun run test:js",
     "test:js": "vitest run",
-    "test:nr": "aztec test",
+    "test:nr": "bun scripts/contract-artifact.ts rebuild && aztec test",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "verify:dist-canonical": "node scripts/verify-dist-canonical.mjs",
     "verify:pack": "bun scripts/verify-pack.ts",
-    "verify:package": "bun run verify:dist-canonical && bun run verify:pack"
+    "verify:package": "bun run verify:dist-canonical && bun run verify:pack && bun scripts/contract-artifact.ts vks"
   },
   "devDependencies": {
     "@alejoamiras/aztec-benchmark": "6.0.0",

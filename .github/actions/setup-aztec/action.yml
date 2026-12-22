@@ -1,9 +1,9 @@
 name: Setup Aztec
 description: >
-  Install bun deps (frozen lockfile) and the aztec toolchain (version read from the ROOT
-  package.json config.aztecVersion — the single source of truth) from the sha256 pins in
-  aztec-toolchain.lock.json. Optionally start a local network and run compile/codegen in a
-  package directory.
+  Install bun deps (frozen lockfile) and the aztec toolchain from the sha256 pins in
+  aztec-toolchain.lock.json. The version is the ROOT package.json config.aztecVersion (the single
+  source of truth), or the one version-file names, for a package whose contract is frozen at another.
+  Optionally start a local network and run compile/codegen in a package directory.
 
 inputs:
   start-local-network:
@@ -11,17 +11,23 @@ inputs:
     required: false
     default: 'false'
   run-compile:
-    description: Run `aztec compile` in working-directory
+    description: Run the package's `compile` script in working-directory
     required: false
     default: 'false'
   run-codegen:
-    description: Run `aztec codegen` in working-directory (requires run-compile)
+    description: Run the package's `codegen` script in working-directory (requires run-compile)
     required: false
     default: 'false'
   working-directory:
     description: Package directory for compile/codegen
     required: false
     default: '.'
+  version-file:
+    description: >-
+      JSON file whose aztecVersion names the toolchain to install (a package's canonical-deployment.json).
+      Empty: root package.json config.aztecVersion.
+    required: false
+    default: ''
   cache:
     description: >-
       Restore/save ~/.aztec from the Actions cache. Release-path jobs pass 'false': a cache entry
@@ -61,10 +67,16 @@ runs:
     - name: Resolve and validate aztec version
       id: version
       shell: bash
+      env:
+        VERSION_FILE: ${{ inputs.version-file }}
       run: |
-        VERSION="$(node -p "require('./package.json').config.aztecVersion")"
-        if ! printf '%s' "$VERSION" | grep -Eq '^[0-9A-Za-z][0-9A-Za-z.+-]*$'; then
-          echo "Invalid config.aztecVersion in root package.json: $VERSION" >&2
+        VERSION="$(node -e '
+          const file = process.env.VERSION_FILE;
+          const json = JSON.parse(require("fs").readFileSync(file || "package.json", "utf8"));
+          console.log(file ? json.aztecVersion : json.config.aztecVersion);
+        ')"
+        if ! printf '%s' "$VERSION" | grep -Eq '^[0-9][0-9A-Za-z.+-]*$'; then
+          echo "Invalid Aztec version in ${VERSION_FILE:-root package.json}: $VERSION" >&2
           exit 1
         fi
         echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -108,10 +120,10 @@ runs:
       if: inputs.run-compile == 'true'
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: aztec compile
+      run: bun run compile
 
     - name: Generate TS bindings
       if: inputs.run-codegen == 'true'
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: aztec codegen target --outdir src/artifacts -f
+      run: bun run codegen

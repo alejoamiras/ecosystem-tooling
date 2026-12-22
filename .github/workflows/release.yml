@@ -308,6 +308,7 @@ jobs:
     uses: ./.github/workflows/_package-checks.yml
     with:
       package-dir: packages/private-fee-juice
+      noir-version-file: packages/private-fee-juice/canonical-deployment.json
       min-txe-tests: 11
       toolchain-cache: false
 
@@ -359,10 +360,6 @@ jobs:
           run-compile: 'false'
           run-codegen: 'false'
 
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-
       - name: Re-verify Nargo refs at compile time (narrows the validate→build TOCTOU window)
         # NOTE: narrows, does not fully close — aztec compile still re-resolves the tags
         # independently a moment later. Full closure (compile from the locked commit) is a
@@ -378,7 +375,7 @@ jobs:
       - name: Build all packages
         run: |
           bun run --cwd packages/aztec-benchmark build
-          (cd packages/private-fee-juice && aztec compile && aztec codegen target --outdir src/artifacts -f && bunx tsc --project tsconfig.build.json)
+          bun run --cwd packages/private-fee-juice build
           (cd packages/quota-paymaster && aztec compile && aztec codegen target --outdir src/artifacts -f && bunx tsc --project tsconfig.build.json)
 
       - name: Verify quota-paymaster lineage on the RELEASE build
@@ -389,6 +386,15 @@ jobs:
         # verify-tarball would happily import and publish. Assert lineage on
         # the exact artifacts being packed. (Post-impl audit finding #7.)
         run: bun run --cwd packages/quota-paymaster verify:lineage
+
+      - name: Verify the frozen private-fee-juice contract on the RELEASE build
+        # Same reason: this job stages, wraps and packs its own copy.
+        run: bun run --cwd packages/private-fee-juice verify:package
+
+      - uses: actions/setup-node@v6
+        # The clean-room install must work on the lowest Node the packages accept, not on the toolchain's.
+        with:
+          node-version: '24'
 
       - name: Verify tarball surfaces (pre-publish gate)
         run: bun scripts/verify-tarball.ts packages/aztec-benchmark packages/private-fee-juice packages/quota-paymaster
