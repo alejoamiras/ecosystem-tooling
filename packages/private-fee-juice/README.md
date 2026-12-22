@@ -97,7 +97,7 @@ To recompute yourself (or for a NON-canonical salt of your own):
    bun run compute
    ```
 
-> **DANGER:** The address belongs to these exact contract bytes and this salt. Another build or another salt has a **different address**, and funds sent to the wrong address are **lost for good**. Take the address from the `canonical-deployment.json` of the package you install. Before you send funds, check that the network runs an Aztec version this contract is tested with: 6.0.0, or the version of the package you install (each on a local network). Another version may not accept the contract, a later 6.x included.
+> **DANGER:** The address belongs to these exact contract bytes and this salt. Another build or another salt has a **different address**, and funds sent to the wrong address are **lost for good**. Take the address from the `canonical-deployment.json` of the package you install. Before you send funds, check that the network runs an Aztec version this contract is tested with: 6.0.0, or the exact `@aztec-labs/aztec.js` version that the installed package peers on (each on a local network). Another version may not accept the contract, a later 6.x included.
 > ```bash
 > curl -s -X POST <NODE_URL> -H 'Content-Type: application/json' \
 >   -d '{"jsonrpc":"2.0","method":"node_getNodeInfo","id":1,"params":[]}' \
