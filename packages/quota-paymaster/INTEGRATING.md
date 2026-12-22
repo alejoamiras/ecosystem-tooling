@@ -12,8 +12,8 @@ agent: read the "Traps" section before writing code, not after.
 
 1. **Aztec `6.2.0`, Node 24+.** Versions are LOCKSTEP — `@aztec-labs/*` and `@aztec-foundation/*` are exact
    `6.2.0` peer dependencies (upstream versions the two scopes separately; at 6.2.0 they agree).
-   A different Aztec version will not resolve, by design. The paymaster must be deployed with the
-   same package version: each one has its own class id.
+   A different Aztec version will not resolve, by design. The paymaster must be deployed from
+   the class id this package ships: 6.2.0's differs from 6.0.0's (a `-revision.N` keeps its base's).
 2. **A 7-day npm min-age gate will reject a fresh release.** If your repo sets
    `minimumReleaseAge` in `bunfig.toml` (a good supply-chain default), a version
    published this week is refused. Wait out the window or add a scoped exception.

@@ -1,11 +1,10 @@
 /**
- * The published PrivateFPC is a frozen build: its bytes derive the address where every user shares one
- * anonymity set, and a later aztec-nr compiles the same source to another address.
- * canonical-deployment.json names that build; contract-artifacts/<aztecVersion>/ holds it.
+ * The published PrivateFPC is a frozen build: a later aztec-nr compiles the same source to another address, which
+ * would split the anonymity set. canonical-deployment.json names the build.
  *
  *   stage    puts the frozen file into an empty target/ (no toolchain)
- *   rebuild  proves the file is what src/nr compiles to (needs the CONTRACT's Aztec toolchain)
- *   vks      proves the SDK's prover still derives its verification keys (needs config.aztecVersion)
+ *   rebuild  proves the file is what src/nr compiles to (the CONTRACT's Aztec toolchain)
+ *   vks      proves the SDK's prover derives the same verification keys (config.aztecVersion's toolchain)
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -54,10 +53,10 @@ function stage(): void {
 }
 
 function rebuild(): void {
-  assertToolchain(record.aztecVersion);
-  // `aztec compile` skips when target/ is newer than the sources: a staged file would be compared with itself.
-  rmSync(target, { recursive: true, force: true });
   try {
+    assertToolchain(record.aztecVersion);
+    // `aztec compile` skips when target/ is newer than the sources: a staged file would be compared with itself.
+    rmSync(target, { recursive: true, force: true });
     execFileSync('aztec', ['compile'], { cwd: pkgRoot, stdio: 'inherit' });
     assertSame(join(target, FILE), 'the contract compiled from src/nr');
     stage();
@@ -69,6 +68,7 @@ function rebuild(): void {
 
 function vks(): void {
   assertToolchain(readJson(join(pkgRoot, '../../package.json')).config.aztecVersion);
+  // The sibling of the aztec just checked, not another aztec-bb on PATH.
   const bb = join(dirname(execFileSync('sh', ['-c', 'command -v aztec'], { encoding: 'utf8' }).trim()), 'aztec-bb');
   const dir = mkdtempSync(join(tmpdir(), 'pfj-vks-'));
   try {

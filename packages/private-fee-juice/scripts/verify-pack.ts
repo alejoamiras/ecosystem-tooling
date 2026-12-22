@@ -66,6 +66,7 @@ try {
   const { artifactSha256 } = JSON.parse(read('canonical-deployment.json').toString());
   const sha256 = createHash('sha256').update(artifact).digest('hex');
   if (sha256 !== artifactSha256) fail(`packed target/ artifact has sha256 ${sha256}, expected ${artifactSha256}`);
+  // tsc re-indents the JSON it emits, so the dist/ copies never match byte for byte.
   const same = (a: Buffer, b: Buffer) =>
     JSON.stringify(JSON.parse(a.toString())) === JSON.stringify(JSON.parse(b.toString()));
   if (!same(artifact, read('dist/target/private_contract-PrivateFPC.json'))) {

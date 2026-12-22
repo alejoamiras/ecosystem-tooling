@@ -11,7 +11,9 @@ import { PrivateFPCContractArtifact } from '../src/artifacts/PrivateFPC.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const canonical = JSON.parse(readFileSync(join(__dirname, '../canonical-deployment.json'), 'utf-8'));
+const readJson = (path: string) => JSON.parse(readFileSync(join(__dirname, path), 'utf-8'));
+const canonical = readJson('../canonical-deployment.json');
+const sdkVersion = readJson('../package.json').peerDependencies['@aztec-labs/aztec.js'];
 
 async function computePrivateAddress(salt: Fr): Promise<AztecAddress> {
   const instance = await getContractInstanceFromInstantiationParams(PrivateFPCContractArtifact, {
@@ -56,8 +58,9 @@ async function main() {
   BEFORE sending any funds:
   - Compare the address above with the canonical one, unless you
     chose your own salt on purpose.
-  - Check that the network runs the same Aztec MAJOR version as the
-    contract (${canonical.aztecVersion}). Another major may not run this contract at all:
+  - Check that the network runs an Aztec version this contract is
+    tested with: ${[...new Set([canonical.aztecVersion, sdkVersion])].join(' or ')} (on local networks). Another one,
+    a later minor included, may not accept it:
     curl -s -X POST <NODE_URL> -H 'Content-Type: application/json' \\
       -d '{"jsonrpc":"2.0","method":"node_getNodeInfo","id":1,"params":[]}' \\
       | jq .result.nodeVersion

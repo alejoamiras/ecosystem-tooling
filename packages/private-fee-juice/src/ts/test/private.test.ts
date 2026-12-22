@@ -213,6 +213,7 @@ describe('Private FPC', () => {
 
 // The suite above uses its own salt and no prover. This one proves with the current bb against the frozen
 // contract at the address users fund: a client that stops serving its oracles, or can no longer prove it, fails here.
+// The set-up stays in the test because hooks have a shorter timeout.
 describe('canonical PrivateFPC, prover on', () => {
   it(
     'mint_and_pay_fee takes a new deposit, then pay_fee spends the balance that remains',
@@ -234,7 +235,6 @@ describe('canonical PrivateFPC, prover on', () => {
         loggerName: 'test:canonical-fund',
       });
 
-      /** Sends one sponsored call and returns alice's balance change and the fee ceiling it was charged. */
       const sponsor = async (paymentMethod: FPCFeePaymentMethod | PrivateMintAndPayFeePaymentMethod) => {
         const { result: before } = await fpc.methods.balance_of(alice).simulate({ from: alice });
         const call = token.methods.mint_privately(alice, alice, 1n);

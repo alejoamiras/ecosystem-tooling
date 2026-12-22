@@ -11,7 +11,7 @@
  * from the root config; the argv Aztec version must equal the config's.
  *
  * A package with a canonical-deployment.json ships a frozen contract, and these are the final bytes: both packed
- * copies of the artifact and the packed record must be the ones in this repo.
+ * copies of the artifact and of the record must be the ones in this repo.
  *
  * Usage: bun scripts/assert-tarball-meta.ts <tarball> <expected-name> <expected-version> <aztec-version>
  */
@@ -65,10 +65,14 @@ if (frozen) {
   const { artifactSha256 } = JSON.parse(record.toString());
   const file = 'target/private_contract-PrivateFPC.json';
   const artifact = packed(file);
+  // tsc re-indents the JSON it emits, so the dist/ copies never match byte for byte.
   const canonicalJson = (bytes: Buffer) => JSON.stringify(JSON.parse(bytes.toString()));
   const sha256 = createHash('sha256').update(artifact).digest('hex');
   if (!packed('canonical-deployment.json').equals(record))
     errors.push('canonical-deployment.json is not the repo copy');
+  if (canonicalJson(packed('dist/canonical-deployment.json')) !== canonicalJson(record)) {
+    errors.push('dist/canonical-deployment.json is not the repo copy');
+  }
   if (sha256 !== artifactSha256) errors.push(`${file} has sha256 ${sha256}, expected ${artifactSha256}`);
   if (canonicalJson(packed(`dist/${file}`)) !== canonicalJson(artifact)) {
     errors.push(`dist/${file} is not the same JSON as ${file}`);

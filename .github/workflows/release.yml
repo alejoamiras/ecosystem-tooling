@@ -246,8 +246,8 @@ jobs:
 
           ## ⚠️ Compatibility notes at 6.2.0
 
-          - **Upgrading from 6.0.0.** `@aztec-labs/*` and `@aztec-foundation/*` peers are exact `6.2.0` pins, and Aztec 6.2.0 needs Node 24 or later. No API of `private-fee-juice` or `aztec-benchmark` changed. (`revision` mode dispatches: hand-edit this section before releasing — it describes 6.2.0, not your fix.)
-          - **The canonical PrivateFPC address did NOT change**: `0x0516ebb4f9c7988eb3cf6dd9459a47556f7a92db06b17cfa47ffb37fd35c6915`. `private-fee-juice` still ships the contract file published in 6.0.0, byte for byte (`target/private_contract-PrivateFPC.json`, sha256 `bc1e27b0cfb48c8c1483071453288a27e302283c5da5fa40869a179a41079bde`), so users of 6.0.0 and 6.2.0 share one address and one anonymity set. Rebuilding the same source on aztec-nr 6.2.0 would have moved it. Minting, paying a fee and spending an existing balance are tested with a 6.2.0 client, with real client proofs, on a local 6.2.0 network; no public network was tested.
+          - **Upgrading from 6.0.0.** `@aztec-labs/*` and `@aztec-foundation/*` peers are exact `6.2.0` pins, and Aztec 6.2.0 needs Node 24 or later. No TypeScript API of `private-fee-juice` or `aztec-benchmark` changed; one published field has a new meaning (`aztecVersion`, below). (`revision` mode dispatches: hand-edit this section before releasing — it describes 6.2.0, not your fix.)
+          - **The canonical PrivateFPC address did NOT change**: `0x0516ebb4f9c7988eb3cf6dd9459a47556f7a92db06b17cfa47ffb37fd35c6915`. `private-fee-juice` still ships the contract file published in 6.0.0, byte for byte (`target/private_contract-PrivateFPC.json`, sha256 `bc1e27b0cfb48c8c1483071453288a27e302283c5da5fa40869a179a41079bde`), so users of 6.0.0 and 6.2.0 on the same network share one address and one anonymity set. Rebuilding the same source on aztec-nr 6.2.0 would have moved it. Minting, paying a fee and spending an existing balance are tested with a 6.2.0 client, with real client proofs, on a local 6.2.0 network; no public network was tested.
           - **`aztecVersion` in `canonical-deployment.json` is the contract's version.** It stays `6.0.0` in this package. It is not the version of the package, of the client or of a network, so do not compare it with one, and do not read two equal values as "same network version". The file also gains `classId` and `artifactSha256`.
           - **quota-paymaster: new class id.** QuotaFpc is recompiled for 6.2.0 with no source change; its class id is `0x1f27cc4b031d7b8b9c8c7f6575285d822e2567b7efd8e135dfb50311cf3b06f0` (6.0.0: `0x238e36a7…1ab8`). It is a locally reviewed pin that CI reads back from a local Aztec node, not verified against a public chain. This version's artifact does not match a paymaster deployed with 6.0.0: deploy a new one for 6.2.0 clients.
           - **quota-paymaster fix:** `schnorrAccountFromEnv` keeps its wallet store in the directory it owns and removes on `dispose()`; it used to write `./aztec-wallet-data` in the working directory.
@@ -382,11 +382,11 @@ jobs:
         # acknowledged reverify→compile TOCTOU window — a Nargo tag moving in
         # between could make the RELEASE artifact a different class, which
         # verify-tarball would happily import and publish. Assert lineage on
-        # the exact artifacts being packed. (Post-impl audit finding #7.)
+        # the exact artifacts being packed.
         run: bun run --cwd packages/quota-paymaster verify:lineage
 
       - name: Verify the frozen private-fee-juice contract on the RELEASE build
-        # Same reason: this job stages, wraps and packs its own copy.
+        # Not redundant with private-fee-juice-checks: this job stages, wraps and packs its own copy.
         run: bun run --cwd packages/private-fee-juice verify:package
 
       - uses: actions/setup-node@v6
